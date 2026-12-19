@@ -1,0 +1,29 @@
+{
+  "ref": "retailrocket/ecommerce-dataset",
+  "licenseName": "CC BY-NC-SA 4.0",
+  "currentVersionNumber": 2,
+  "lastUpdated": "2022-11-08T16:03:10.607Z",
+  "archive_sha256": "5dc06173eaa4a4d3b0a5f6afc4daffb0218d95e409aaacba5fdaa0214eacf2a2",
+  "files": {
+    "events.csv": {
+      "bytes": 94237913,
+      "sha256": "3745aa83238b1e6d44d8fda209807899f420084398f94ddf745f3cbcfecbf9e7",
+      "columns": "timestamp,visitorid,event,itemid,transactionid"
+    },
+    "category_tree.csv": {
+      "bytes": 14454,
+      "sha256": "94e865eb0a3d48cbbfe3b79079018dd92509315c88f5fd8d00d0b4b5af434f5b",
+      "columns": "categoryid,parentid"
+    },
+    "item_properties_part1.csv": {
+      "bytes": 484315749,
+      "sha256": "30aad5aeca58b2dc27dcc73e1708565f5818e45adb3eb57401f91e87355b0b81",
+      "columns": "timestamp,itemid,property,value"
+    },
+    "item_properties_part2.csv": {
+      "bytes": 408929907,
+      "sha256": "d5e7d1a91dc40f522aeb596b267e6c87d8aed689a7192d12369cfb165eb987e5",
+      "columns": "timestamp,itemid,property,value"
+    }
+  }
+}

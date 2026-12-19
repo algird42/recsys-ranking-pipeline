@@ -1,0 +1,17 @@
+UV := $(if $(wildcard .tools/bin/uv),.tools/bin/uv,uv)
+export POLARS_MAX_THREADS := 4
+export PYTHONPATH := src
+setup:
+	$(UV) sync --frozen
+download:
+	mkdir -p data/raw
+	curl -fsSL --retry 3 https://www.kaggle.com/api/v1/datasets/view/retailrocket/ecommerce-dataset -o data/raw/meta.json
+	curl -fsSL --retry 3 https://www.kaggle.com/api/v1/datasets/download/retailrocket/ecommerce-dataset -o data/raw/retailrocket.zip.tmp
+	mv data/raw/retailrocket.zip.tmp data/raw/retailrocket.zip
+audit:
+	.venv/bin/python -u -m recsys.audit
+test:
+	.venv/bin/python -m pytest -q
+verify:
+	.venv/bin/python -m recsys.reference
+	.venv/bin/python -c 'import json; assert json.load(open("data/reference.json")) == json.load(open("reports/audit.json"))["funnel"]; print("Reference matches all weeks and segments")'

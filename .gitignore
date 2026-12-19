@@ -11,3 +11,7 @@ artifacts/
 *.zip
 *.log
 kaggle.json
+
+.tools/
+.cache/
+*.db/

@@ -1,0 +1,20 @@
+services:
+  clickhouse:
+    image: clickhouse/clickhouse-server:25.8
+    ports:
+      - "127.0.0.1:18123:8123"
+    environment:
+      CLICKHOUSE_USER: recsys
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:?set a local password}
+    mem_limit: 4g
+    cpus: 4
+    volumes:
+      - warehouse:/var/lib/clickhouse
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8123/ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+volumes:
+  warehouse:
