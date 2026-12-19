@@ -6,13 +6,17 @@ dependencies = [
     "catboost==1.2.10",
     "chdb>=3.5",
     "faiss-cpu>=1.16.1",
+    "fastapi>=0.168.3",
+    "httpx>=0.29.0",
     "implicit>=0.7.3",
     "lightgbm>=4.7.0",
     "polars>=1.30",
+    "prometheus-client>=0.27.0",
     "pytest>=8",
     "scikit-learn>=1.10.0",
     "scipy>=1.18.1",
     "torch>=2.16.0",
+    "uvicorn>=0.58.0",
 ]
 [tool.pytest.ini_options]
 pythonpath = ["src"]
@@ -24,3 +28,13 @@ torch = { index = "pytorch" }
 name = "pytorch"
 explicit = true
 url = "https://download.pytorch.org/whl/cpu"
+
+[dependency-groups]
+serving = [
+    "faiss-cpu>=1.16.1",
+    "fastapi>=0.168.3",
+    "lightgbm>=4.7.0",
+    "numpy>=2.5.5",
+    "prometheus-client>=0.27.0",
+    "uvicorn>=0.58.0",
+]

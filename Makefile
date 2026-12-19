@@ -61,3 +61,21 @@ ltr-sensitivity:
 	for w in -4 -3 -2 -1 0 1 2 3 4 5; do .venv/bin/python -m recsys.ltr_ablation build $$w; done; \
 	for f in 0 1 2; do for m in noTT context; do .venv/bin/python -m recsys.ltr_ablation $$f $$m; done; done; \
 	.venv/bin/python -m recsys.ltr_seed
+
+RANKER ?= X
+.PHONY: demo release serve benchmark serving-replay serving-report
+demo release serve benchmark serving-replay: export OPENBLAS_NUM_THREADS := 1
+demo release serve benchmark serving-replay: export MKL_NUM_THREADS := 1
+demo release serve benchmark serving-replay: export OMP_NUM_THREADS := 1
+demo:
+	.venv/bin/python -m recsys.demo
+release:
+	.venv/bin/python -m recsys.release
+serve:
+	RELEASE_DIR=artifacts/releases/$$(cat artifacts/current) RANKER=$(RANKER) .venv/bin/python -m uvicorn recsys.api:create --factory --host 127.0.0.1 --port 8000 --no-access-log
+benchmark:
+	.venv/bin/python -m recsys.loadtest
+serving-replay:
+	.venv/bin/python -m recsys.replay
+serving-report:
+	.venv/bin/python -m recsys.serving_report

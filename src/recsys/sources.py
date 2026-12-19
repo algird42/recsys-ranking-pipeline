@@ -4,6 +4,8 @@ import numpy as np
 import polars as pl
 from scipy import sparse
 
+from recsys.online_features import fuse as fuse
+
 
 def interactions(ticks, cut, nitems):
     # Limit large visitor profiles before forming the sparse product.
@@ -102,11 +104,3 @@ def search(vectors, items, queries, k=101):
             candidates = items[idx]
             result[r] = candidates[np.lexsort((candidates, -s))].tolist()
     return result
-
-
-def fuse(sources, rrf=60, limit=100):
-    scores = {}
-    for source in sources:
-        for rank, i in enumerate(source, 1):
-            scores[i] = scores.get(i, 0) + 1 / (rrf + rank)
-    return sorted(scores, key=lambda i: (-scores[i], i))[:limit]

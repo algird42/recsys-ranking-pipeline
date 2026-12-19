@@ -10,3 +10,20 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - run: uv python install 3.13
       - run: make setup test
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose -f compose.api.yaml --profile monitoring config --quiet
+      - run: docker build -t recsys:ci .
+      - name: Smoke test both rankers without private data
+        run: |
+          set -eu
+          for model in L X; do
+            docker run --read-only --tmpfs /tmp -d --name rr -e RANKER=$model -p 127.0.0.1:18080:8000 recsys:ci
+            curl -fsS --retry 12 --retry-connrefused --retry-delay 2 http://127.0.0.1:18080/ready | jq -e --arg m "$model" '.demo and .model == $m'
+            curl -fsS --json '{"itemid":1,"timestamp":100,"visitorid":7}' http://127.0.0.1:18080/v1/recommend | jq -e '.mode == "ranked" and (.items|length)==10'
+            docker rm -f rr
+          done
+      - if: failure()
+        run: docker logs rr || true

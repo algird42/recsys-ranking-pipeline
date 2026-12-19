@@ -1,0 +1,15 @@
+groups:
+  - name: recommendations
+    rules:
+      - alert: RecApiDown
+        expr: up{job="recsys"} == 0
+        for: 1m
+      - alert: RecHighP95
+        expr: histogram_quantile(0.95, sum by (le) (rate(rec_seconds_bucket[5m]))) > 0.1
+        for: 5m
+      - alert: RecFallback
+        expr: sum(rate(rec_route_total{mode!="ranked"}[5m])) / sum(rate(rec_route_total[5m])) > 0.05
+        for: 5m
+      - alert: RecCatalogStale
+        expr: rec_catalog_age_seconds > 90000
+        for: 10m

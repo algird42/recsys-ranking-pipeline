@@ -1,0 +1,7 @@
+services:
+  api:
+    user: "${HOST_UID:?set HOST_UID}:${HOST_GID:?set HOST_GID}"
+    environment:
+      RELEASE_DIR: /releases/${RELEASE_ID:?set RELEASE_ID}
+    volumes:
+      - ./artifacts/releases/${RELEASE_ID}:/releases/${RELEASE_ID}:ro
