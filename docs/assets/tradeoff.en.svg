@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="353" viewBox="0 0 1000 353" role="img" aria-labelledby="title"><title id="title">Development quality and latency</title>
+<rect width="1000" height="353" rx="16" fill="#f5f8fa"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="24" y="34" fill="#17344a" font-size="22" font-weight="700" text-anchor="start">Development quality and latency</text>
+<text x="24" y="62" fill="#48657c" font-size="16" font-weight="400" text-anchor="start">Same 100 candidates per query · local p95 excluding HTTP, ms</text>
+<text x="24" y="95" fill="#48657c" font-size="14" font-weight="700" text-anchor="start">NDCG@10</text>
+<rect x="123.0" y="102" width="1" height="192" rx="0" fill="#c9dae4"/>
+<text x="123.0" y="317" fill="#48657c" font-size="14" font-weight="400" text-anchor="middle">1.85</text>
+<rect x="243.0" y="102" width="1" height="192" rx="0" fill="#c9dae4"/>
+<text x="243.0" y="317" fill="#48657c" font-size="14" font-weight="400" text-anchor="middle">1.90</text>
+<rect x="363.0" y="102" width="1" height="192" rx="0" fill="#c9dae4"/>
+<text x="363.0" y="317" fill="#48657c" font-size="14" font-weight="400" text-anchor="middle">1.95</text>
+<rect x="483.0" y="102" width="1" height="192" rx="0" fill="#c9dae4"/>
+<text x="483.0" y="317" fill="#48657c" font-size="14" font-weight="400" text-anchor="middle">2.00</text>
+<rect x="603.0" y="102" width="1" height="192" rx="0" fill="#c9dae4"/>
+<text x="603.0" y="317" fill="#48657c" font-size="14" font-weight="400" text-anchor="middle">2.05</text>
+<rect x="723.0" y="102" width="1" height="192" rx="0" fill="#c9dae4"/>
+<text x="723.0" y="317" fill="#48657c" font-size="14" font-weight="400" text-anchor="middle">2.10</text>
+<rect x="843.0" y="102" width="1" height="192" rx="0" fill="#c9dae4"/>
+<text x="843.0" y="317" fill="#48657c" font-size="14" font-weight="400" text-anchor="middle">2.15</text>
+<rect x="963.0" y="102" width="1" height="192" rx="0" fill="#c9dae4"/>
+<text x="963.0" y="317" fill="#48657c" font-size="14" font-weight="400" text-anchor="middle">2.20</text>
+<rect x="123" y="282.0" width="840" height="1" rx="0" fill="#c9dae4"/>
+<text x="103" y="287.0" fill="#48657c" font-size="14" font-weight="400" text-anchor="end">0.210</text>
+<rect x="123" y="232.0" width="840" height="1" rx="0" fill="#c9dae4"/>
+<text x="103" y="237.0" fill="#48657c" font-size="14" font-weight="400" text-anchor="end">0.215</text>
+<rect x="123" y="182.0" width="840" height="1" rx="0" fill="#c9dae4"/>
+<text x="103" y="187.0" fill="#48657c" font-size="14" font-weight="400" text-anchor="end">0.220</text>
+<rect x="123" y="132.0" width="840" height="1" rx="0" fill="#c9dae4"/>
+<text x="103" y="137.0" fill="#48657c" font-size="14" font-weight="400" text-anchor="end">0.225</text>
+<circle cx="205.79" cy="135.76" r="7" stroke="white" stroke-width="2" fill="#00786f"/>
+<text x="151.79" y="164.76" fill="#00786f" font-size="15" font-weight="700" text-anchor="start">RankXENDCG</text>
+<circle cx="264.07" cy="123.23" r="7" stroke="white" stroke-width="2" fill="#356ca5"/>
+<text x="278.07" y="115.23" fill="#356ca5" font-size="15" font-weight="700" text-anchor="start">LambdaRank</text>
+<circle cx="287.65" cy="151.8" r="7" stroke="white" stroke-width="2" fill="#356ca5"/>
+<text x="307.65" y="161.8" fill="#356ca5" font-size="15" font-weight="700" text-anchor="start">LightGBM Binary</text>
+<circle cx="858.96" cy="137.44" r="7" stroke="white" stroke-width="2" fill="#356ca5"/>
+<text x="846.96" y="125.44" fill="#356ca5" font-size="15" font-weight="700" text-anchor="end">CatBoost YetiRank</text>
+<circle cx="650.9" cy="163.04" r="7" stroke="white" stroke-width="2" fill="#356ca5"/>
+<text x="664.9" y="154.04" fill="#356ca5" font-size="15" font-weight="700" text-anchor="start">Logistic Regression</text>
+<text x="970" y="342" fill="#48657c" font-size="14" font-weight="700" text-anchor="end">p95, ms</text>
+</g></svg>

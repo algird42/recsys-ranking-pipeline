@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="300" viewBox="0 0 1000 300" role="img" aria-labelledby="title"><title id="title">Where target items ended up</title>
+<rect width="1000" height="300" rx="16" fill="#f5f8fa"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="24" y="35" fill="#17344a" font-size="22" font-weight="700" text-anchor="start">Where target items ended up</text>
+<text x="975" y="35" fill="#48657c" font-size="16" font-weight="400" text-anchor="end">45,470 targets</text>
+<text x="24" y="80" fill="#17344a" font-size="17" font-weight="400" text-anchor="start">Outside catalog</text>
+<rect x="307" y="63" width="464" height="20" rx="6" fill="#e3ebf1"/>
+<rect x="307" y="63" width="247.51" height="20" rx="6" fill="#356ca5"/>
+<text x="871" y="80" fill="#17344a" font-size="17" font-weight="700" text-anchor="end">8,792</text>
+<text x="974" y="80" fill="#48657c" font-size="16" font-weight="400" text-anchor="end">19.34%</text>
+<text x="24" y="126" fill="#17344a" font-size="17" font-weight="400" text-anchor="start">Missing from retrieval</text>
+<rect x="307" y="109" width="464" height="20" rx="6" fill="#e3ebf1"/>
+<rect x="307" y="109" width="259.48" height="20" rx="6" fill="#356ca5"/>
+<text x="871" y="126" fill="#17344a" font-size="17" font-weight="700" text-anchor="end">9,217</text>
+<text x="974" y="126" fill="#48657c" font-size="16" font-weight="400" text-anchor="end">20.27%</text>
+<text x="24" y="172" fill="#17344a" font-size="17" font-weight="400" text-anchor="start">Dropped at fusion</text>
+<rect x="307" y="155" width="464" height="20" rx="6" fill="#e3ebf1"/>
+<rect x="307" y="155" width="57.15" height="20" rx="6" fill="#356ca5"/>
+<text x="871" y="172" fill="#17344a" font-size="17" font-weight="700" text-anchor="end">2,030</text>
+<text x="974" y="172" fill="#48657c" font-size="16" font-weight="400" text-anchor="end">4.46%</text>
+<text x="24" y="218" fill="#17344a" font-size="17" font-weight="400" text-anchor="start">Ranks 11–100</text>
+<rect x="307" y="201" width="464" height="20" rx="6" fill="#e3ebf1"/>
+<rect x="307" y="201" width="251.93" height="20" rx="6" fill="#356ca5"/>
+<text x="871" y="218" fill="#17344a" font-size="17" font-weight="700" text-anchor="end">8,949</text>
+<text x="974" y="218" fill="#48657c" font-size="16" font-weight="400" text-anchor="end">19.68%</text>
+<text x="24" y="264" fill="#17344a" font-size="17" font-weight="400" text-anchor="start">Reached top 10</text>
+<rect x="307" y="247" width="464" height="20" rx="6" fill="#e3ebf1"/>
+<rect x="307" y="247" width="464.0" height="20" rx="6" fill="#00786f"/>
+<text x="871" y="264" fill="#17344a" font-size="17" font-weight="700" text-anchor="end">16,482</text>
+<text x="974" y="264" fill="#48657c" font-size="16" font-weight="400" text-anchor="end">36.25%</text>
+</g></svg>
