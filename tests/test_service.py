@@ -95,7 +95,7 @@ def test_invalid_release(folder, tmp_path):
         Engine(other)
 
 
-@pytest.mark.parametrize("n", [100, 101, 239, 1001])
+@pytest.mark.parametrize("n", [100, 101, 239, 1000, 1001])
 @pytest.mark.parametrize("visitor", [7, None])
 def test_full_and_compact_history_match_batch(service, monkeypatch, n, visitor):
     import numpy as np

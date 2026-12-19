@@ -10,7 +10,7 @@ def export():
 
     db = session.Session("data/chdb")
     db.query("SET max_threads=4")
-    if not (int(str(db.query("SELECT max(ts) FROM rr.events", "TSV"))) < CUT):
+    if int(str(db.query("SELECT max(ts) FROM rr.events", "TSV"))) >= CUT:
         raise ValueError("Development events overlap the holdout")
     for name, q in [
         (
@@ -42,7 +42,7 @@ def histories(ticks, queries, k=12):
     if not (t.max() - origin < stride and v.max() < 1 << 28):
         raise ValueError("Visitor or timestamp outside history key range")
     keys = v * stride + (t - origin)
-    if not ((np.diff(keys) >= 0).all()):
+    if not (np.diff(keys) >= 0).all():
         raise ValueError("Unsorted visitor history")
     at = np.searchsorted(
         keys, visitors * stride + (queries["anchor"].to_numpy() - origin)

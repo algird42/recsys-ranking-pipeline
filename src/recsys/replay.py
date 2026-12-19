@@ -57,11 +57,11 @@ def audit(key, fixture, folder):
             profiles[cohort] += 1
             identical[cohort] += int(np.array_equal(items, expected[record["row"]]))
             if profile == "new":
-                if not (not obj["als_active"]):
+                if obj["als_active"]:
                     raise ValueError("ALS used without profile")
                 if req["history"]:
                     anonymous = {k: v for k, v in req.items() if k != "visitorid"}
-                    if not (client.post("/v1/recommend", json=anonymous).json() == obj):
+                    if client.post("/v1/recommend", json=anonymous).json() != obj:
                         raise ValueError("Anonymous and unknown routes differ")
                     parity["anonymous_checked"] += 1
             same_policy = mode == "ranked" and obj["als_active"] == bool(
@@ -94,10 +94,10 @@ def audit(key, fixture, folder):
                     "index": "B2" if source == "transition" else "B0",
                     None: "ranked",
                 }[failure]
-                if not (obj["mode"] == want):
+                if obj["mode"] != want:
                     raise ValueError("Fallback route mismatch")
                 faults.append([failure, source, want])
-        if not (client.get("/metrics").status_code == 200):
+        if client.get("/metrics").status_code != 200:
             raise ValueError("Metrics endpoint unavailable")
     return dict(
         release=folder.name,

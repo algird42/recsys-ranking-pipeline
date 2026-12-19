@@ -137,8 +137,8 @@ def collect(root=None):
             (D if root is None else root / str(i + 6)) / f"pred{i + 6}.parquet"
         )
         block = cart.slice(offset, len(df))
-        if not (
-            df.select("visitorid", "anchor").equals(block.select("visitorid", "anchor"))
+        if not df.select("visitorid", "anchor").equals(
+            block.select("visitorid", "anchor")
         ):
             raise ValueError("Cart keys do not match prediction order")
         offset += len(df)
@@ -162,7 +162,7 @@ def collect(root=None):
                 s.update(lst)
             for r, ok, src in zip(xr, reach, sources, strict=True):
                 if not ok:
-                    if not (not r):
+                    if r:
                         raise ValueError("Unavailable target has a rank")
                     key = "catalog"
                 elif r:
@@ -184,7 +184,7 @@ def collect(root=None):
                 head=(heads / (10 * n)).tolist(),
             )
         )
-    if not (sum(losses.values()) == read("queries")["truth"].list.len().sum()):
+    if sum(losses.values()) != read("queries")["truth"].list.len().sum():
         raise ValueError("Target loss counts do not reconcile")
     if not (offset == len(cart) == totals["total"] - totals["ambiguous"]):
         raise ValueError("Incomplete request population")
@@ -425,8 +425,14 @@ def forest(a):
 
 
 def compare_replay(result, expected):
-    # Parquet and model serialization can differ. Check the logical outputs as well
-    # as validating each run against its own file checksums.
+    # Compare model files directly. Parquet and NPZ encoding can vary, so
+    # compare their logical results after validating each run's own checksums.
+    for w, actual, original in zip(
+        store.WEEKS, result["seals"], expected["seals"], strict=True
+    ):
+        name = f"ranker{w}.txt"
+        if actual["files"][name] != original["files"][name]:
+            raise ValueError(f"Ranker differs for week {w}")
     for key in (
         "index",
         "tower",

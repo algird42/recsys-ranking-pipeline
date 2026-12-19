@@ -12,7 +12,7 @@ START, CUT = [
     int(datetime.fromisoformat(AUDIT[k]).timestamp() * 1000)
     for k in ("start", "holdout")
 ]
-if not (CUT - START == 42 * DAY):
+if CUT - START != 42 * DAY:
     raise ValueError("Unexpected development window")
 
 
@@ -32,9 +32,9 @@ def export():
         ("properties", "ts"),
         ("sessions", "anchor"),
     ]:
-        if not (int(run(f"SELECT max({field}) FROM rr.{table}")) < CUT):
+        if int(run(f"SELECT max({field}) FROM rr.{table}")) >= CUT:
             raise ValueError("Development table overlaps holdout")
-    if not (not any((row["conflicts"] for row in AUDIT["properties"]))):
+    if any((row["conflicts"] for row in AUDIT["properties"])):
         raise ValueError("Ambiguous property timestamps")
 
     def save(name, q):

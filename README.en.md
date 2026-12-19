@@ -6,7 +6,7 @@ Which ten products should appear on the first product page of a session? On Reta
 
 | Final 28 days | Paired 95% CI for the gain | HTTP p95 with 8 clients |
 |---|---|---|
-| **+0.08328** NDCG@10 (+54.33%) | **[+0.08103, +0.08577]** | **60.37 ms** on a local benchmark |
+| **+0.08328** NDCG@10 (+54.33%) | **[+0.08103, +0.08577]** | **60.37 ms** on a development snapshot |
 
 The system met [all four criteria for a controlled A/B test](reports/final.md). The effect on carts and sales remains unknown. [Experiment design (RU)](docs/interview.md#online)
 
@@ -79,3 +79,7 @@ On [three development windows](reports/ltr.md), LambdaRank led RankXENDCG by 0.0
 [Data audit](reports/data_audit.md) · [Baselines](reports/baseline.md) · [Retrieval](reports/retrieval.md) · [Learning to rank](reports/ltr.md) · [Final aggregates](reports/final.json) · [Full workflow](docs/reproduce.md). Detailed research reports are in Russian.
 
 Data from [RetailRocket, version 2](https://www.kaggle.com/datasets/retailrocket/ecommerce-dataset), CC BY-NC-SA 4.0. Git tracks code and aggregate results. Raw events, visitor profiles, trained models and individual predictions stay local.
+
+## Code and data rights
+
+The author retains rights to the code. No open-source license is granted for the code. CC BY-NC-SA 4.0 applies to the original RetailRocket dataset.

@@ -16,7 +16,7 @@ def earlier():
     from chdb import session
 
     db = session.Session("data/chdb")
-    if not (int(str(db.query("SELECT max(anchor) FROM rr.sessions", "TSV"))) < CUT):
+    if int(str(db.query("SELECT max(anchor) FROM rr.sessions", "TSV"))) >= CUT:
         raise ValueError("Development sessions overlap the holdout")
     db.query(f"""SELECT visitorid,anchor,itemid,past,arraySort(arrayFilter(i -> i!=itemid,next_items)) AS truth
     FROM rr.sessions WHERE width=1 AND anchor>={START - 28 * DAY} AND anchor<{START - GAP}
@@ -61,13 +61,13 @@ class Collector:
         self.changed = 0
 
     def add(self, r, ids, sources, counts, flags, als, u, tt, user, base=None):
-        if not (r == len(self.ids)):
+        if r != len(self.ids):
             raise ValueError("Candidate rows out of order")
         if self.archive is not None:
             saved = self.archive["hybrid"][int(r)].to_list()
             self.changed += int(ids != saved)
             ids = saved
-        if not (len(set(ids)) == 100):
+        if len(set(ids)) != 100:
             raise ValueError("Expected 100 distinct candidates")
         self.ids.append(ids)
         features = []
@@ -86,9 +86,9 @@ class Collector:
 
     def save(self, q, cat, categories):
         if self.archive is not None:
-            if not (np.array_equal(q["visitorid"], self.archive["visitor"])):
+            if not np.array_equal(q["visitorid"], self.archive["visitor"]):
                 raise ValueError("Visitor order changed")
-            if not (np.array_equal(q["anchor"], self.archive["anchor"])):
+            if not np.array_equal(q["anchor"], self.archive["anchor"]):
                 raise ValueError("Anchor order changed")
         ids = np.asarray(self.ids, np.int32)
         h = histories(load("ticks"), q)
@@ -112,7 +112,7 @@ class Collector:
         X = np.stack(
             list(features.values()), axis=-1, dtype=np.float32, casting="unsafe"
         )
-        if not (np.isfinite(X).all()):
+        if not np.isfinite(X).all():
             raise ValueError("Non-finite ranker features")
         group = q.select(
             "visitorid", "anchor", "past", pl.col("truth").list.len().alias("ntruth")
@@ -120,7 +120,7 @@ class Collector:
         if self.variant:
             if self.variant == "context":
                 X[:, :, 23:] = 0
-            if not (group.equals(load(f"groups{self.week}"))):
+            if not group.equals(load(f"groups{self.week}")):
                 raise ValueError("Group keys changed")
             idx = ids.argsort(axis=1)
             for name, val in [

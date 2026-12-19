@@ -29,8 +29,8 @@ def prepare(
         & (pl.lit(all_sessions) | (pl.col("truth").list.len() > 0))
     )
     h = histories(ticks, q)
-    if not (
-        np.array_equal((h >= 0).sum(1), np.minimum(q["past"].to_numpy(), h.shape[1]))
+    if not np.array_equal(
+        (h >= 0).sum(1), np.minimum(q["past"].to_numpy(), h.shape[1])
     ):
         raise ValueError("History length mismatch")
     current = q["itemid"].to_numpy().astype("int64")
@@ -228,7 +228,7 @@ def evaluate(week, seed=42, collector=None):
         if not (check.height == ref.height == scores.height):
             raise ValueError("Baseline join dropped or duplicated queries")
         for metric in ["ndcg", "hr", "recall"]:
-            if not (check[metric].equals(check[m + "_" + metric])):
+            if not check[metric].equals(check[m + "_" + metric]):
                 raise ValueError(
                     (m, metric, (check[metric] != check[m + "_" + metric]).sum())
                 )

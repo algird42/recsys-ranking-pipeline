@@ -10,8 +10,9 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - run: uv python install 3.13
       - run: make setup test demo serving-report final-report
+      - run: PYTHONPATH=src .venv/bin/python -m recsys.ltr_report
       - run: .venv/bin/python docs/figures.py && git diff --exit-code docs/assets
-      - run: git diff --exit-code reports/serving.md reports/final.md reports/final.svg
+      - run: git diff --exit-code reports/ltr.md reports/ltr.svg reports/serving.md reports/final.md reports/final.svg
   docker:
     runs-on: ubuntu-latest
     steps:
