@@ -10,19 +10,18 @@ import numpy as np
 import polars as pl
 from recsys.baseline import load
 from recsys.evaluation import Baselines, metrics
-from recsys.slices import DAY, GAP, ROOT, START
-
 from recsys.history import histories
+from recsys.slices import DAY, GAP, ROOT, START
 from recsys.sources import bm25, fit_als, fold_in, fuse, interactions, nearest, search
 
 SIZE = 500000
 MODELS = ["B1", "B2", "KNN", "ALS", "TT", "H", "H12", "H-noTT", "H-noALS", "H-noKNN"]
 
 
-def prepare(week, seed):
+def prepare(week, seed, capture=None, skip_tower=False):
     start = START + week * 7 * DAY
     ticks = load("ticks")
-    q = load("queries").filter(
+    q = load("queries" if week >= 0 else "ltr_history").filter(
         pl.col("anchor").is_between(start, start + 7 * DAY, closed="left")
         & (pl.col("truth").list.len() > 0)
     )
@@ -50,6 +49,18 @@ def prepare(week, seed):
     als = fit_als(x, seed)
     u = fold_in(als, h, current)
     mark("als", t)
+    if skip_tower:
+        return (
+            q,
+            cat,
+            categories,
+            knn,
+            als,
+            u,
+            np.zeros((SIZE, 1), np.float32),
+            np.zeros((len(q), 1), np.float32),
+            profile,
+        )
     from recsys.towers import train
 
     t = time.perf_counter()
@@ -58,14 +69,16 @@ def prepare(week, seed):
     c = np.zeros(SIZE + 1, dtype="int64")
     for item, label in categories.items():
         c[item + 1] = int(label) + 1
-    vec, users, profile["loss"] = train(examples, prefix, c, current, h, seed)
+    vec, users, profile["loss"] = train(examples, prefix, c, current, h, seed, capture)
     mark("tt", t)
     profile["examples"] = examples.height
     return q, cat, categories, knn, als, u, vec, users, profile
 
 
-def evaluate(week, seed=42):
-    q, cat, categories, knn, als, u, vec, users, profile = prepare(week, seed)
+def evaluate(week, seed=42, collector=None):
+    q, cat, categories, knn, als, u, vec, users, profile = prepare(
+        week, seed, skip_tower=getattr(collector, "reduced", False)
+    )
     start = START // DAY + week * 7
     known = dict(cat.select("itemid", "available").iter_rows())
     p7 = dict(cat.select("itemid", "views7").iter_rows())
@@ -150,9 +163,25 @@ def evaluate(week, seed=42):
                 ("H-noALS", ("ALS",)),
                 ("H-noKNN", ("KNN",)),
             ]:
+                if collector is not None and m != "H":
+                    continue
                 pred[m] = fill(
                     fuse([v for name, v in sources.items() if name not in drop])
                 )
+            if collector is not None:
+                collector.add(
+                    r,
+                    pred["H"],
+                    sources,
+                    edges.get(a, {}),
+                    flags,
+                    als,
+                    u[r],
+                    vec,
+                    users[r],
+                    base,
+                )
+                continue
             rec = [visitor, t, week + 1, past, bool(al), bool(k)]
             for m in MODELS:
                 ranking = pred[m]
@@ -167,6 +196,9 @@ def evaluate(week, seed=42):
             rec.append(len(union.intersection(truth)) / len(truth))
             records.append(rec)
             candidates.append(pred["H"])
+    if collector is not None:
+        collector.save(q, cat, categories)
+        return
     profile.update(
         search_seconds=times,
         peak_mib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024,

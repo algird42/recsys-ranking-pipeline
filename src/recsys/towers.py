@@ -38,7 +38,7 @@ def contrastive(u, v, targets, groups):
     )
 
 
-def train(examples, prefix, category, current, history, seed):
+def train(examples, prefix, category, current, history, seed, capture=None):
     torch.manual_seed(seed)
     torch.set_num_threads(4)
     # Index zero is padding. Restrict scoring to trained products.
@@ -84,4 +84,6 @@ def train(examples, prefix, category, current, history, seed):
         learned[y] = True
         model.embedding.weight[~learned] = 0
         users = torch.cat([model.users(t) for t in inputs.split(2048)]).numpy()
+    if capture is not None:
+        capture.append(model)
     return items, users, losses

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="390" viewBox="0 0 1000 390">
+<rect width="1000" height="390" fill="#f6f9fc"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="32" y="40" text-anchor="start" font-weight="700" font-size="24" fill="#193248">Как меняется NDCG@10 после ранжирования</text>
+<text x="32" y="68" text-anchor="start" font-weight="400" font-size="15" fill="#193248">Порядок Full Hybrid и LambdaRank на одной и той же сотне товаров</text>
+<text x="32" y="108" text-anchor="start" font-weight="700" font-size="14" fill="#193248">История</text>
+<text x="155" y="108" text-anchor="start" font-weight="700" font-size="14" fill="#193248">Запросы</text>
+<text x="294" y="108" text-anchor="start" font-weight="700" font-size="14" fill="#193248">Full Hybrid</text>
+<text x="451" y="108" text-anchor="start" font-weight="700" font-size="14" fill="#193248">LambdaRank</text>
+<text x="832" y="108" text-anchor="start" font-weight="700" font-size="14" fill="#193248">Прирост и 95% ДИ</text>
+<text x="32" y="150" text-anchor="start" font-weight="700" font-size="17" fill="#193248">0</text>
+<text x="155" y="150" text-anchor="start" font-weight="400" font-size="16" fill="#193248">55 688</text>
+<text x="294" y="150" text-anchor="start" font-weight="400" font-size="16" fill="#193248">0.2122</text>
+<text x="451" y="150" text-anchor="start" font-weight="700" font-size="16" fill="#007669">0.2272</text>
+<path d="M 644.480606452329 145 H 650.0556415990716" stroke="#009382" stroke-width="4"/><circle cx="647.2230370994936" cy="145" r="6" fill="#005e56"/>
+<text x="832" y="150" text-anchor="start" font-weight="700" font-size="16" fill="#193248">+0.0150</text>
+<text x="32" y="204" text-anchor="start" font-weight="700" font-size="17" fill="#193248">1–5</text>
+<text x="155" y="204" text-anchor="start" font-weight="400" font-size="16" fill="#193248">13 030</text>
+<text x="294" y="204" text-anchor="start" font-weight="400" font-size="16" fill="#193248">0.1925</text>
+<text x="451" y="204" text-anchor="start" font-weight="700" font-size="16" fill="#007669">0.2355</text>
+<path d="M 701.1667020739854 199 H 717.6346134297253" stroke="#009382" stroke-width="4"/><circle cx="709.3869149522773" cy="199" r="6" fill="#005e56"/>
+<text x="832" y="204" text-anchor="start" font-weight="700" font-size="16" fill="#193248">+0.0430</text>
+<text x="32" y="258" text-anchor="start" font-weight="700" font-size="17" fill="#193248">6–20</text>
+<text x="155" y="258" text-anchor="start" font-weight="400" font-size="16" fill="#193248">5 087</text>
+<text x="294" y="258" text-anchor="start" font-weight="400" font-size="16" fill="#193248">0.1722</text>
+<text x="451" y="258" text-anchor="start" font-weight="700" font-size="16" fill="#007669">0.2487</text>
+<path d="M 767.5007404973996 253 H 800.980971043323" stroke="#009382" stroke-width="4"/><circle cx="783.8216644241954" cy="253" r="6" fill="#005e56"/>
+<text x="832" y="258" text-anchor="start" font-weight="700" font-size="16" fill="#193248">+0.0765</text>
+<text x="32" y="312" text-anchor="start" font-weight="700" font-size="17" fill="#193248">21+</text>
+<text x="155" y="312" text-anchor="start" font-weight="400" font-size="16" fill="#193248">5 005</text>
+<text x="294" y="312" text-anchor="start" font-weight="400" font-size="16" fill="#193248">0.1205</text>
+<text x="451" y="312" text-anchor="start" font-weight="700" font-size="16" fill="#007669">0.1634</text>
+<path d="M 692.9637754811808 307 H 727.3430455577732" stroke="#009382" stroke-width="4"/><circle cx="709.061860527095" cy="307" r="6" fill="#005e56"/>
+<text x="832" y="312" text-anchor="start" font-weight="700" font-size="16" fill="#193248">+0.0428</text>
+<path d="M 614 121 V 329" stroke="#9eafbc" stroke-dasharray="3 5"/>
+<text x="614" y="352" text-anchor="middle" font-weight="400" font-size="13" fill="#193248">0.00</text>
+<path d="M 702.8 121 V 329" stroke="#9eafbc" stroke-dasharray="3 5"/>
+<text x="702.8" y="352" text-anchor="middle" font-weight="400" font-size="13" fill="#193248">0.04</text>
+<path d="M 791.6 121 V 329" stroke="#9eafbc" stroke-dasharray="3 5"/>
+<text x="791.6" y="352" text-anchor="middle" font-weight="400" font-size="13" fill="#193248">0.08</text>
+<text x="32" y="375" text-anchor="start" font-weight="400" font-size="13" fill="#193248">История — число предыдущих просмотров. Интервалы получены парным bootstrap по посетителям.</text>
+</g></svg>
