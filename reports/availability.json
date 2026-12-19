@@ -1,0 +1,67 @@
+{
+  "daily": {
+    "0": 12183,
+    "1": 2967
+  },
+  "anchor": {
+    "0": 11514,
+    "1": 3636
+  },
+  "transition": [
+    {
+      "weekly_state": "0",
+      "daily_state": "0",
+      "len": 12183
+    },
+    {
+      "weekly_state": "0",
+      "daily_state": "1",
+      "len": 2967
+    },
+    {
+      "weekly_state": "1",
+      "daily_state": "0",
+      "len": 812
+    },
+    {
+      "weekly_state": "1",
+      "daily_state": "1",
+      "len": 55676
+    },
+    {
+      "weekly_state": "unknown",
+      "daily_state": "0",
+      "len": 4
+    },
+    {
+      "weekly_state": "unknown",
+      "daily_state": "1",
+      "len": 195
+    },
+    {
+      "weekly_state": "unknown",
+      "daily_state": "unknown",
+      "len": 2921
+    },
+    {
+      "weekly_state": "unseen",
+      "daily_state": "0",
+      "len": 537
+    },
+    {
+      "weekly_state": "unseen",
+      "daily_state": "1",
+      "len": 235
+    },
+    {
+      "weekly_state": "unseen",
+      "daily_state": "unknown",
+      "len": 153
+    },
+    {
+      "weekly_state": "unseen",
+      "daily_state": "unseen",
+      "len": 3148
+    }
+  ]
+}

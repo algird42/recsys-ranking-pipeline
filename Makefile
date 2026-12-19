@@ -15,3 +15,11 @@ test:
 verify:
 	.venv/bin/python -m recsys.reference
 	.venv/bin/python -c 'import json; assert json.load(open("data/reference.json")) == json.load(open("reports/audit.json"))["funnel"]; print("Reference matches all weeks and segments")'
+
+.PHONY: baseline
+baseline:
+	.venv/bin/python -m recsys.slices
+	.venv/bin/python -u -m recsys.baseline
+	OPENBLAS_NUM_THREADS=1 .venv/bin/python -m recsys.compare
+	.venv/bin/python -m recsys.availability
+	.venv/bin/python -m recsys.summary

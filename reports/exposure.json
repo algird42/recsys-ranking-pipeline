@@ -1,0 +1,828 @@
+{
+  "statuses": [
+    [
+      "0",
+      15150
+    ],
+    [
+      "1",
+      56488
+    ],
+    [
+      "unknown",
+      3120
+    ],
+    [
+      "unseen",
+      4073
+    ]
+  ],
+  "weekly": [
+    {
+      "week": 1,
+      "policy": "weekly",
+      "model": "B0",
+      "items": 11,
+      "catalog": 76688,
+      "coverage": 0.00014343834759023577,
+      "head": 1.0,
+      "requests": 109772
+    },
+    {
+      "week": 1,
+      "policy": "weekly",
+      "model": "B1",
+      "items": 6651,
+      "catalog": 76688,
+      "coverage": 0.08672804089296891,
+      "head": 0.46137266333855625,
+      "requests": 109772
+    },
+    {
+      "week": 1,
+      "policy": "weekly",
+      "model": "B2",
+      "items": 17177,
+      "catalog": 76688,
+      "coverage": 0.2239854996870436,
+      "head": 0.8408856539008126,
+      "requests": 109772
+    },
+    {
+      "week": 1,
+      "policy": "all",
+      "model": "B0",
+      "items": 11,
+      "catalog": 174949,
+      "coverage": 6.287546656454166e-05,
+      "head": 1.0,
+      "requests": 109772
+    },
+    {
+      "week": 1,
+      "policy": "all",
+      "model": "B1",
+      "items": 9166,
+      "catalog": 174949,
+      "coverage": 0.05239241150278081,
+      "head": 0.5649099952629085,
+      "requests": 109772
+    },
+    {
+      "week": 1,
+      "policy": "all",
+      "model": "B2",
+      "items": 25777,
+      "catalog": 174949,
+      "coverage": 0.14734008196674458,
+      "head": 0.8087836606784973,
+      "requests": 109772
+    },
+    {
+      "week": 1,
+      "policy": "strict",
+      "model": "B0",
+      "items": 11,
+      "catalog": 41306,
+      "coverage": 0.0002663051372681935,
+      "head": 1.0,
+      "requests": 109772
+    },
+    {
+      "week": 1,
+      "policy": "strict",
+      "model": "B1",
+      "items": 6626,
+      "catalog": 41306,
+      "coverage": 0.16041253086718638,
+      "head": 0.3859745654629596,
+      "requests": 109772
+    },
+    {
+      "week": 1,
+      "policy": "strict",
+      "model": "B2",
+      "items": 15819,
+      "catalog": 41306,
+      "coverage": 0.3829709969495957,
+      "head": 0.8353587435775972,
+      "requests": 109772
+    },
+    {
+      "week": 1,
+      "policy": "daily",
+      "model": "B0",
+      "items": 12,
+      "catalog": 82116,
+      "coverage": 0.00014613473622680112,
+      "head": 1.0,
+      "requests": 109772
+    },
+    {
+      "week": 1,
+      "policy": "daily",
+      "model": "B1",
+      "items": 7190,
+      "catalog": 82116,
+      "coverage": 0.087559062789225,
+      "head": 0.4632356156396895,
+      "requests": 109772
+    },
+    {
+      "week": 1,
+      "policy": "daily",
+      "model": "B2",
+      "items": 17674,
+      "catalog": 82116,
+      "coverage": 0.2152321106727069,
+      "head": 0.8438171847101265,
+      "requests": 109772
+    },
+    {
+      "week": 2,
+      "policy": "weekly",
+      "model": "B0",
+      "items": 11,
+      "catalog": 78938,
+      "coverage": 0.00013934986951784944,
+      "head": 1.0,
+      "requests": 94431
+    },
+    {
+      "week": 2,
+      "policy": "weekly",
+      "model": "B1",
+      "items": 6646,
+      "catalog": 78938,
+      "coverage": 0.0841926575286934,
+      "head": 0.4752856583113596,
+      "requests": 94431
+    },
+    {
+      "week": 2,
+      "policy": "weekly",
+      "model": "B2",
+      "items": 17324,
+      "catalog": 78938,
+      "coverage": 0.2194633763206567,
+      "head": 0.828879287522106,
+      "requests": 94431
+    },
+    {
+      "week": 2,
+      "policy": "all",
+      "model": "B0",
+      "items": 11,
+      "catalog": 183830,
+      "coverage": 5.9837893706141545e-05,
+      "head": 1.0,
+      "requests": 94431
+    },
+    {
+      "week": 2,
+      "policy": "all",
+      "model": "B1",
+      "items": 9231,
+      "catalog": 183830,
+      "coverage": 0.050214872436490234,
+      "head": 0.5922144211117112,
+      "requests": 94431
+    },
+    {
+      "week": 2,
+      "policy": "all",
+      "model": "B2",
+      "items": 26218,
+      "catalog": 183830,
+      "coverage": 0.142620899744329,
+      "head": 0.7947993773231248,
+      "requests": 94431
+    },
+    {
+      "week": 2,
+      "policy": "strict",
+      "model": "B0",
+      "items": 11,
+      "catalog": 41515,
+      "coverage": 0.0002649644706732506,
+      "head": 1.0,
+      "requests": 94431
+    },
+    {
+      "week": 2,
+      "policy": "strict",
+      "model": "B1",
+      "items": 6623,
+      "catalog": 41515,
+      "coverage": 0.159532699024449,
+      "head": 0.3985301437028095,
+      "requests": 94431
+    },
+    {
+      "week": 2,
+      "policy": "strict",
+      "model": "B2",
+      "items": 15892,
+      "catalog": 41515,
+      "coverage": 0.38280139708539085,
+      "head": 0.818996939564338,
+      "requests": 94431
+    },
+    {
+      "week": 2,
+      "policy": "daily",
+      "model": "B0",
+      "items": 12,
+      "catalog": 83764,
+      "coverage": 0.00014325963421040066,
+      "head": 1.0,
+      "requests": 94431
+    },
+    {
+      "week": 2,
+      "policy": "daily",
+      "model": "B1",
+      "items": 7476,
+      "catalog": 83764,
+      "coverage": 0.0892507521130796,
+      "head": 0.4740551302008874,
+      "requests": 94431
+    },
+    {
+      "week": 2,
+      "policy": "daily",
+      "model": "B2",
+      "items": 17567,
+      "catalog": 83764,
+      "coverage": 0.20972016618117567,
+      "head": 0.8375787612118901,
+      "requests": 94431
+    },
+    {
+      "week": 3,
+      "policy": "weekly",
+      "model": "B0",
+      "items": 11,
+      "catalog": 79102,
+      "coverage": 0.00013906095926778084,
+      "head": 1.0,
+      "requests": 110862
+    },
+    {
+      "week": 3,
+      "policy": "weekly",
+      "model": "B1",
+      "items": 6600,
+      "catalog": 79102,
+      "coverage": 0.08343657556066851,
+      "head": 0.5112274719922065,
+      "requests": 110862
+    },
+    {
+      "week": 3,
+      "policy": "weekly",
+      "model": "B2",
+      "items": 17005,
+      "catalog": 79102,
+      "coverage": 0.2149756011226012,
+      "head": 0.8539652901805849,
+      "requests": 110862
+    },
+    {
+      "week": 3,
+      "policy": "all",
+      "model": "B0",
+      "items": 11,
+      "catalog": 191273,
+      "coverage": 5.7509423703293196e-05,
+      "head": 1.0,
+      "requests": 110862
+    },
+    {
+      "week": 3,
+      "policy": "all",
+      "model": "B1",
+      "items": 9231,
+      "catalog": 191273,
+      "coverage": 0.04826086274591814,
+      "head": 0.6220508379787484,
+      "requests": 110862
+    },
+    {
+      "week": 3,
+      "policy": "all",
+      "model": "B2",
+      "items": 27818,
+      "catalog": 191273,
+      "coverage": 0.14543610441620092,
+      "head": 0.8091591347801772,
+      "requests": 110862
+    },
+    {
+      "week": 3,
+      "policy": "strict",
+      "model": "B0",
+      "items": 11,
+      "catalog": 40013,
+      "coverage": 0.0002749106540374378,
+      "head": 1.0,
+      "requests": 110862
+    },
+    {
+      "week": 3,
+      "policy": "strict",
+      "model": "B1",
+      "items": 6557,
+      "catalog": 40013,
+      "coverage": 0.16387174168395272,
+      "head": 0.42640940989698906,
+      "requests": 110862
+    },
+    {
+      "week": 3,
+      "policy": "strict",
+      "model": "B2",
+      "items": 15413,
+      "catalog": 40013,
+      "coverage": 0.38519981006172993,
+      "head": 0.8461231080081543,
+      "requests": 110862
+    },
+    {
+      "week": 3,
+      "policy": "daily",
+      "model": "B0",
+      "items": 11,
+      "catalog": 85159,
+      "coverage": 0.0001291701405605984,
+      "head": 1.0,
+      "requests": 110862
+    },
+    {
+      "week": 3,
+      "policy": "daily",
+      "model": "B1",
+      "items": 7270,
+      "catalog": 85159,
+      "coverage": 0.08536972017050458,
+      "head": 0.514717396402735,
+      "requests": 110862
+    },
+    {
+      "week": 3,
+      "policy": "daily",
+      "model": "B2",
+      "items": 17918,
+      "catalog": 85159,
+      "coverage": 0.21040641623316383,
+      "head": 0.8529974202161246,
+      "requests": 110862
+    },
+    {
+      "week": 4,
+      "policy": "weekly",
+      "model": "B0",
+      "items": 11,
+      "catalog": 82726,
+      "coverage": 0.00013296907864516596,
+      "head": 1.0,
+      "requests": 87588
+    },
+    {
+      "week": 4,
+      "policy": "weekly",
+      "model": "B1",
+      "items": 6648,
+      "catalog": 82726,
+      "coverage": 0.08036167589391485,
+      "head": 0.48568182856099007,
+      "requests": 87588
+    },
+    {
+      "week": 4,
+      "policy": "weekly",
+      "model": "B2",
+      "items": 17601,
+      "catalog": 82726,
+      "coverage": 0.2127626139303242,
+      "head": 0.8203315522674339,
+      "requests": 87588
+    },
+    {
+      "week": 4,
+      "policy": "all",
+      "model": "B0",
+      "items": 11,
+      "catalog": 198554,
+      "coverage": 5.540054594719824e-05,
+      "head": 1.0,
+      "requests": 87588
+    },
+    {
+      "week": 4,
+      "policy": "all",
+      "model": "B1",
+      "items": 9269,
+      "catalog": 198554,
+      "coverage": 0.04668251458041641,
+      "head": 0.570616979494908,
+      "requests": 87588
+    },
+    {
+      "week": 4,
+      "policy": "all",
+      "model": "B2",
+      "items": 28270,
+      "catalog": 198554,
+      "coverage": 0.14237940308429947,
+      "head": 0.7630600082203042,
+      "requests": 87588
+    },
+    {
+      "week": 4,
+      "policy": "strict",
+      "model": "B0",
+      "items": 11,
+      "catalog": 42007,
+      "coverage": 0.00026186111838503106,
+      "head": 1.0,
+      "requests": 87588
+    },
+    {
+      "week": 4,
+      "policy": "strict",
+      "model": "B1",
+      "items": 6602,
+      "catalog": 42007,
+      "coverage": 0.1571642821434523,
+      "head": 0.41141252226332375,
+      "requests": 87588
+    },
+    {
+      "week": 4,
+      "policy": "strict",
+      "model": "B2",
+      "items": 16003,
+      "catalog": 42007,
+      "coverage": 0.3809603161377866,
+      "head": 0.8107731652737818,
+      "requests": 87588
+    },
+    {
+      "week": 4,
+      "policy": "daily",
+      "model": "B0",
+      "items": 13,
+      "catalog": 88051,
+      "coverage": 0.00014764170764670475,
+      "head": 1.0,
+      "requests": 87588
+    },
+    {
+      "week": 4,
+      "policy": "daily",
+      "model": "B1",
+      "items": 7323,
+      "catalog": 88051,
+      "coverage": 0.08316770962283222,
+      "head": 0.48578115723615106,
+      "requests": 87588
+    },
+    {
+      "week": 4,
+      "policy": "daily",
+      "model": "B2",
+      "items": 18110,
+      "catalog": 88051,
+      "coverage": 0.2056762558062941,
+      "head": 0.8255160524272731,
+      "requests": 87588
+    },
+    {
+      "week": 5,
+      "policy": "weekly",
+      "model": "B0",
+      "items": 11,
+      "catalog": 85186,
+      "coverage": 0.00012912919963374263,
+      "head": 1.0,
+      "requests": 81219
+    },
+    {
+      "week": 5,
+      "policy": "weekly",
+      "model": "B1",
+      "items": 6605,
+      "catalog": 85186,
+      "coverage": 0.07753621487098819,
+      "head": 0.490486216279442,
+      "requests": 81219
+    },
+    {
+      "week": 5,
+      "policy": "weekly",
+      "model": "B2",
+      "items": 17358,
+      "catalog": 85186,
+      "coverage": 0.20376587702204588,
+      "head": 0.8148302737044287,
+      "requests": 81219
+    },
+    {
+      "week": 5,
+      "policy": "all",
+      "model": "B0",
+      "items": 11,
+      "catalog": 204493,
+      "coverage": 5.3791572327659136e-05,
+      "head": 1.0,
+      "requests": 81219
+    },
+    {
+      "week": 5,
+      "policy": "all",
+      "model": "B1",
+      "items": 9179,
+      "catalog": 204493,
+      "coverage": 0.04488662203596211,
+      "head": 0.6090151319272584,
+      "requests": 81219
+    },
+    {
+      "week": 5,
+      "policy": "all",
+      "model": "B2",
+      "items": 28529,
+      "catalog": 204493,
+      "coverage": 0.13951088790325342,
+      "head": 0.7706965118999249,
+      "requests": 81219
+    },
+    {
+      "week": 5,
+      "policy": "strict",
+      "model": "B0",
+      "items": 11,
+      "catalog": 42622,
+      "coverage": 0.0002580826803059453,
+      "head": 1.0,
+      "requests": 81219
+    },
+    {
+      "week": 5,
+      "policy": "strict",
+      "model": "B1",
+      "items": 6555,
+      "catalog": 42622,
+      "coverage": 0.15379381540049739,
+      "head": 0.4069909750181608,
+      "requests": 81219
+    },
+    {
+      "week": 5,
+      "policy": "strict",
+      "model": "B2",
+      "items": 15713,
+      "catalog": 42622,
+      "coverage": 0.36865937778611985,
+      "head": 0.8063679680862852,
+      "requests": 81219
+    },
+    {
+      "week": 5,
+      "policy": "daily",
+      "model": "B0",
+      "items": 11,
+      "catalog": 89997,
+      "coverage": 0.0001222262964321033,
+      "head": 1.0,
+      "requests": 81219
+    },
+    {
+      "week": 5,
+      "policy": "daily",
+      "model": "B1",
+      "items": 7350,
+      "catalog": 89997,
+      "coverage": 0.08166938897963265,
+      "head": 0.495664807495783,
+      "requests": 81219
+    },
+    {
+      "week": 5,
+      "policy": "daily",
+      "model": "B2",
+      "items": 17852,
+      "catalog": 89997,
+      "coverage": 0.1983621676278098,
+      "head": 0.8202785062608503,
+      "requests": 81219
+    },
+    {
+      "week": 6,
+      "policy": "weekly",
+      "model": "B0",
+      "items": 11,
+      "catalog": 85333,
+      "coverage": 0.00012890675354200603,
+      "head": 1.0,
+      "requests": 82376
+    },
+    {
+      "week": 6,
+      "policy": "weekly",
+      "model": "B1",
+      "items": 6421,
+      "catalog": 85333,
+      "coverage": 0.07524638768120188,
+      "head": 0.49249660095173353,
+      "requests": 82376
+    },
+    {
+      "week": 6,
+      "policy": "weekly",
+      "model": "B2",
+      "items": 17310,
+      "catalog": 85333,
+      "coverage": 0.2028523548920113,
+      "head": 0.810852675536564,
+      "requests": 82376
+    },
+    {
+      "week": 6,
+      "policy": "all",
+      "model": "B0",
+      "items": 11,
+      "catalog": 209710,
+      "coverage": 5.2453388012016594e-05,
+      "head": 1.0,
+      "requests": 82376
+    },
+    {
+      "week": 6,
+      "policy": "all",
+      "model": "B1",
+      "items": 9244,
+      "catalog": 209710,
+      "coverage": 0.04407991988937104,
+      "head": 0.6135269981548024,
+      "requests": 82376
+    },
+    {
+      "week": 6,
+      "policy": "all",
+      "model": "B2",
+      "items": 29374,
+      "catalog": 209710,
+      "coverage": 0.1400696199513614,
+      "head": 0.7578214528503447,
+      "requests": 82376
+    },
+    {
+      "week": 6,
+      "policy": "strict",
+      "model": "B0",
+      "items": 11,
+      "catalog": 41349,
+      "coverage": 0.00026602819898909286,
+      "head": 1.0,
+      "requests": 82376
+    },
+    {
+      "week": 6,
+      "policy": "strict",
+      "model": "B1",
+      "items": 6365,
+      "catalog": 41349,
+      "coverage": 0.15393358968777962,
+      "head": 0.41610541905409343,
+      "requests": 82376
+    },
+    {
+      "week": 6,
+      "policy": "strict",
+      "model": "B2",
+      "items": 15581,
+      "catalog": 41349,
+      "coverage": 0.37681685167718687,
+      "head": 0.8005292803729241,
+      "requests": 82376
+    },
+    {
+      "week": 6,
+      "policy": "daily",
+      "model": "B0",
+      "items": 12,
+      "catalog": 89865,
+      "coverage": 0.00013353363378400935,
+      "head": 1.0,
+      "requests": 82376
+    },
+    {
+      "week": 6,
+      "policy": "daily",
+      "model": "B1",
+      "items": 7010,
+      "catalog": 89865,
+      "coverage": 0.07800589773549213,
+      "head": 0.4913967660483636,
+      "requests": 82376
+    },
+    {
+      "week": 6,
+      "policy": "daily",
+      "model": "B2",
+      "items": 17753,
+      "catalog": 89865,
+      "coverage": 0.1975518833806265,
+      "head": 0.8148635524910168,
+      "requests": 82376
+    }
+  ],
+  "loss": {
+    "weekly_B0": {
+      "below100": 56482,
+      "hit": 665,
+      "off": 15150,
+      "rank11_100": 2461,
+      "unseen": 4073
+    },
+    "weekly_B1": {
+      "below100": 22457,
+      "hit": 15477,
+      "off": 15150,
+      "rank11_100": 21674,
+      "unseen": 4073
+    },
+    "weekly_B2": {
+      "hit": 14516,
+      "no_edge": 43300,
+      "off": 15150,
+      "rank11_100": 1792,
+      "unseen": 4073
+    },
+    "all_B0": {
+      "below100": 71944,
+      "hit": 553,
+      "rank11_100": 2261,
+      "unseen": 4073
+    },
+    "all_B1": {
+      "below100": 37138,
+      "hit": 13809,
+      "rank11_100": 23811,
+      "unseen": 4073
+    },
+    "all_B2": {
+      "hit": 16153,
+      "no_edge": 56511,
+      "rank11_100": 2094,
+      "unseen": 4073
+    },
+    "strict_B0": {
+      "below100": 53312,
+      "hit": 684,
+      "off": 15150,
+      "rank11_100": 2492,
+      "unknown": 3120,
+      "unseen": 4073
+    },
+    "strict_B1": {
+      "below100": 19410,
+      "hit": 15475,
+      "off": 15150,
+      "rank11_100": 21603,
+      "unknown": 3120,
+      "unseen": 4073
+    },
+    "strict_B2": {
+      "hit": 14253,
+      "no_edge": 40440,
+      "off": 15150,
+      "rank11_100": 1795,
+      "unknown": 3120,
+      "unseen": 4073
+    },
+    "daily_B0": {
+      "below100": 58812,
+      "hit": 666,
+      "off": 13536,
+      "rank11_100": 2669,
+      "unseen": 3148
+    },
+    "daily_B1": {
+      "below100": 23375,
+      "hit": 16218,
+      "off": 13536,
+      "rank11_100": 22554,
+      "unseen": 3148
+    },
+    "daily_B2": {
+      "hit": 14921,
+      "no_edge": 45352,
+      "off": 13536,
+      "rank11_100": 1874,
+      "unseen": 3148
+    }
+  }
+}
