@@ -23,3 +23,13 @@ baseline:
 	OPENBLAS_NUM_THREADS=1 .venv/bin/python -m recsys.compare
 	.venv/bin/python -m recsys.availability
 	.venv/bin/python -m recsys.summary
+
+.PHONY: retrieval retrieval-report
+retrieval:
+	.venv/bin/python -m recsys.history
+	@set -e; export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4; \
+	for week in 0 1 2 3 4 5; do .venv/bin/python -m recsys.retrieve $$week; done
+	$(MAKE) retrieval-report
+
+retrieval-report:
+	OPENBLAS_NUM_THREADS=1 .venv/bin/python -m recsys.retrieval_report

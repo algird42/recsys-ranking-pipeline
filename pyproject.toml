@@ -2,6 +2,22 @@
 name = "recsys-ranking-pipeline"
 version = "0.1.0"
 requires-python = ">=3.13,<3.14"
-dependencies = ["chdb>=3.5", "polars>=1.30", "pytest>=8"]
+dependencies = [
+    "chdb>=3.5",
+    "faiss-cpu>=1.16.1",
+    "implicit>=0.7.3",
+    "polars>=1.30",
+    "pytest>=8",
+    "scipy>=1.18.1",
+    "torch>=2.16.0",
+]
 [tool.pytest.ini_options]
 pythonpath = ["src"]
+
+[tool.uv.sources]
+torch = { index = "pytorch" }
+
+[[tool.uv.index]]
+name = "pytorch"
+explicit = true
+url = "https://download.pytorch.org/whl/cpu"

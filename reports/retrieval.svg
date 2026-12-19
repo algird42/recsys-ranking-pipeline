@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="380" viewBox="0 0 950 380">
+<rect width="950" height="380" fill="#f7fafc"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#102b40">
+<text x="26" y="38" text-anchor="start" font-size="23" fill="#102b40" font-weight="700">Какая доля целей попадает в первые 100 рекомендаций?</text>
+<text x="26" y="65" text-anchor="start" font-size="14" fill="#102b40" font-weight="400">RetailRocket   /   78 810 запросов с продолжением   /   6 недель разработки</text>
+<text x="26" y="107" text-anchor="start" font-size="14" fill="#102b40" font-weight="400">История</text>
+<text x="199" y="107" text-anchor="middle" font-size="14" fill="#102b40" font-weight="700">Категория</text>
+<text x="311" y="107" text-anchor="middle" font-size="14" fill="#102b40" font-weight="700">Переходы</text>
+<text x="423" y="107" text-anchor="middle" font-size="14" fill="#102b40" font-weight="700">BM25</text>
+<text x="535" y="107" text-anchor="middle" font-size="14" fill="#102b40" font-weight="700">ALS¹</text>
+<text x="647" y="107" text-anchor="middle" font-size="14" fill="#102b40" font-weight="700">Two-Tower</text>
+<text x="759" y="107" text-anchor="middle" font-size="14" fill="#102b40" font-weight="700">B1 + B2</text>
+<text x="871" y="107" text-anchor="middle" font-size="14" fill="#102b40" font-weight="700">Гибрид</text>
+<text x="26" y="149" text-anchor="start" font-size="17" fill="#102b40" font-weight="700">0</text>
+<rect x="146" y="120" width="106" height="46" rx="5" fill="#217076"/>
+<text x="199" y="149" text-anchor="middle" font-size="16" fill="white" font-weight="700">51.9%</text>
+<rect x="258" y="120" width="106" height="46" rx="5" fill="#99bec1"/>
+<text x="311" y="149" text-anchor="middle" font-size="16" fill="#102b40" font-weight="700">22.5%</text>
+<rect x="370" y="120" width="106" height="46" rx="5" fill="#589498"/>
+<text x="423" y="149" text-anchor="middle" font-size="16" fill="white" font-weight="700">38.3%</text>
+<rect x="482" y="120" width="106" height="46" rx="5" fill="#99bec1"/>
+<text x="535" y="149" text-anchor="middle" font-size="16" fill="#102b40" font-weight="700">22.5%</text>
+<rect x="594" y="120" width="106" height="46" rx="5" fill="#2e797e"/>
+<text x="647" y="149" text-anchor="middle" font-size="16" fill="white" font-weight="700">48.7%</text>
+<rect x="706" y="120" width="106" height="46" rx="5" fill="#15696e"/>
+<text x="759" y="149" text-anchor="middle" font-size="16" fill="white" font-weight="700">54.7%</text>
+<rect x="818" y="120" width="106" height="46" rx="5" fill="#0a6268"/>
+<text x="871" y="149" text-anchor="middle" font-size="16" fill="white" font-weight="700">57.4%</text>
+<text x="26" y="200" text-anchor="start" font-size="17" fill="#102b40" font-weight="700">1–5</text>
+<rect x="146" y="171" width="106" height="46" rx="5" fill="#337c81"/>
+<text x="199" y="200" text-anchor="middle" font-size="16" fill="white" font-weight="700">47.6%</text>
+<rect x="258" y="171" width="106" height="46" rx="5" fill="#a3c4c7"/>
+<text x="311" y="200" text-anchor="middle" font-size="16" fill="#102b40" font-weight="700">20.0%</text>
+<rect x="370" y="171" width="106" height="46" rx="5" fill="#629a9e"/>
+<text x="423" y="200" text-anchor="middle" font-size="16" fill="white" font-weight="700">36.0%</text>
+<rect x="482" y="171" width="106" height="46" rx="5" fill="#8cb6b9"/>
+<text x="535" y="200" text-anchor="middle" font-size="16" fill="#102b40" font-weight="700">25.6%</text>
+<rect x="594" y="171" width="106" height="46" rx="5" fill="#46888d"/>
+<text x="647" y="200" text-anchor="middle" font-size="16" fill="white" font-weight="700">42.9%</text>
+<rect x="706" y="171" width="106" height="46" rx="5" fill="#28757a"/>
+<text x="759" y="200" text-anchor="middle" font-size="16" fill="white" font-weight="700">50.1%</text>
+<rect x="818" y="171" width="106" height="46" rx="5" fill="#1d6e73"/>
+<text x="871" y="200" text-anchor="middle" font-size="16" fill="white" font-weight="700">52.7%</text>
+<text x="26" y="251" text-anchor="start" font-size="17" fill="#102b40" font-weight="700">6–20</text>
+<rect x="146" y="222" width="106" height="46" rx="5" fill="#42868a"/>
+<text x="199" y="251" text-anchor="middle" font-size="16" fill="white" font-weight="700">43.8%</text>
+<rect x="258" y="222" width="106" height="46" rx="5" fill="#aac9cc"/>
+<text x="311" y="251" text-anchor="middle" font-size="16" fill="#102b40" font-weight="700">18.2%</text>
+<rect x="370" y="222" width="106" height="46" rx="5" fill="#5a9599"/>
+<text x="423" y="251" text-anchor="middle" font-size="16" fill="white" font-weight="700">38.0%</text>
+<rect x="482" y="222" width="106" height="46" rx="5" fill="#89b3b7"/>
+<text x="535" y="251" text-anchor="middle" font-size="16" fill="#102b40" font-weight="700">26.4%</text>
+<rect x="594" y="222" width="106" height="46" rx="5" fill="#4d8d91"/>
+<text x="647" y="251" text-anchor="middle" font-size="16" fill="white" font-weight="700">41.0%</text>
+<rect x="706" y="222" width="106" height="46" rx="5" fill="#367e83"/>
+<text x="759" y="251" text-anchor="middle" font-size="16" fill="white" font-weight="700">46.6%</text>
+<rect x="818" y="222" width="106" height="46" rx="5" fill="#207075"/>
+<text x="871" y="251" text-anchor="middle" font-size="16" fill="white" font-weight="700">52.1%</text>
+<text x="26" y="302" text-anchor="start" font-size="17" fill="#102b40" font-weight="700">21+</text>
+<rect x="146" y="273" width="106" height="46" rx="5" fill="#80aeb1"/>
+<text x="199" y="302" text-anchor="middle" font-size="16" fill="#102b40" font-weight="700">28.5%</text>
+<rect x="258" y="273" width="106" height="46" rx="5" fill="#b7d1d4"/>
+<text x="311" y="302" text-anchor="middle" font-size="16" fill="#102b40" font-weight="700">15.1%</text>
+<rect x="370" y="273" width="106" height="46" rx="5" fill="#81afb2"/>
+<text x="423" y="302" text-anchor="middle" font-size="16" fill="#102b40" font-weight="700">28.2%</text>
+<rect x="482" y="273" width="106" height="46" rx="5" fill="#aeccce"/>
+<text x="535" y="302" text-anchor="middle" font-size="16" fill="#102b40" font-weight="700">17.2%</text>
+<rect x="594" y="273" width="106" height="46" rx="5" fill="#8ab4b8"/>
+<text x="647" y="302" text-anchor="middle" font-size="16" fill="#102b40" font-weight="700">26.1%</text>
+<rect x="706" y="273" width="106" height="46" rx="5" fill="#72a5a8"/>
+<text x="759" y="302" text-anchor="middle" font-size="16" fill="white" font-weight="700">32.0%</text>
+<rect x="818" y="273" width="106" height="46" rx="5" fill="#619a9e"/>
+<text x="871" y="302" text-anchor="middle" font-size="16" fill="white" font-weight="700">36.2%</text>
+<text x="26" y="353" text-anchor="start" font-size="14" fill="#102b40" font-weight="400">¹ Без обученного профиля ALS использует переходы B2. История — число предыдущих просмотров.</text>
+</g></svg>
