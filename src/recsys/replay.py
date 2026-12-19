@@ -7,10 +7,10 @@ from pathlib import Path
 import numpy as np
 from fastapi.testclient import TestClient
 from recsys.evaluation import metrics
-from recsys.ltr import OUT, ranking, read
 
 from recsys.api import create
 from recsys.engine import Engine, locate
+from recsys.ltr import OUT, ranking, read
 
 
 def audit(key, fixture, folder):
@@ -36,16 +36,18 @@ def audit(key, fixture, folder):
             response = client.post("/v1/recommend", json=req)
             response.raise_for_status()
             obj = response.json()
-            assert obj["model"] == key and obj["release"] == folder.name
+            if not (obj["model"] == key and obj["release"] == folder.name):
+                raise ValueError("Unexpected ranker or release")
             mode = obj["mode"]
             modes[mode] += 1
             items = [i["itemid"] for i in obj["items"]]
             shown.update(items)
-            assert (
+            if not (
                 len(set(items)) == 10
                 and req["itemid"] not in items
-                and set(items) <= engine.pool
-            )
+                and (set(items) <= engine.pool)
+            ):
+                raise ValueError("Duplicate, current or unavailable recommendation")
             profile = (
                 "known"
                 if locate(engine.data["visitors"], req["visitorid"]) is not None
@@ -55,10 +57,12 @@ def audit(key, fixture, folder):
             profiles[cohort] += 1
             identical[cohort] += int(np.array_equal(items, expected[record["row"]]))
             if profile == "new":
-                assert not obj["als_active"]
+                if not (not obj["als_active"]):
+                    raise ValueError("ALS used without profile")
                 if req["history"]:
                     anonymous = {k: v for k, v in req.items() if k != "visitorid"}
-                    assert client.post("/v1/recommend", json=anonymous).json() == obj
+                    if not (client.post("/v1/recommend", json=anonymous).json() == obj):
+                        raise ValueError("Anonymous and unknown routes differ")
                     parity["anonymous_checked"] += 1
             same_policy = mode == "ranked" and obj["als_active"] == bool(
                 offline_als[record["row"]]
@@ -90,9 +94,11 @@ def audit(key, fixture, folder):
                     "index": "B2" if source == "transition" else "B0",
                     None: "ranked",
                 }[failure]
-                assert obj["mode"] == want
+                if not (obj["mode"] == want):
+                    raise ValueError("Fallback route mismatch")
                 faults.append([failure, source, want])
-        assert client.get("/metrics").status_code == 200
+        if not (client.get("/metrics").status_code == 200):
+            raise ValueError("Metrics endpoint unavailable")
     return dict(
         release=folder.name,
         requests=len(fixture),

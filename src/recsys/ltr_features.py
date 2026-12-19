@@ -5,18 +5,19 @@ import sys
 import numpy as np
 import polars as pl
 from recsys.baseline import load
+from recsys.online_features import feature_matrix as feature_matrix
+
 from recsys.history import histories
 from recsys.retrieve import SIZE, evaluate
 from recsys.slices import CUT, DAY, GAP, ROOT, START
-
-from recsys.online_features import feature_matrix as feature_matrix
 
 
 def earlier():
     from chdb import session
 
     db = session.Session("data/chdb")
-    assert int(str(db.query("SELECT max(anchor) FROM rr.sessions", "TSV"))) < CUT
+    if not (int(str(db.query("SELECT max(anchor) FROM rr.sessions", "TSV"))) < CUT):
+        raise ValueError("Development sessions overlap the holdout")
     db.query(f"""SELECT visitorid,anchor,itemid,past,arraySort(arrayFilter(i -> i!=itemid,next_items)) AS truth
     FROM rr.sessions WHERE width=1 AND anchor>={START - 28 * DAY} AND anchor<{START - GAP}
     ORDER BY anchor,visitorid INTO OUTFILE '{(ROOT / "ltr_history.parquet").resolve()}' TRUNCATE FORMAT Parquet""")
@@ -60,12 +61,14 @@ class Collector:
         self.changed = 0
 
     def add(self, r, ids, sources, counts, flags, als, u, tt, user, base=None):
-        assert r == len(self.ids)
+        if not (r == len(self.ids)):
+            raise ValueError("Candidate rows out of order")
         if self.archive is not None:
             saved = self.archive["hybrid"][int(r)].to_list()
             self.changed += int(ids != saved)
             ids = saved
-        assert len(set(ids)) == 100
+        if not (len(set(ids)) == 100):
+            raise ValueError("Expected 100 distinct candidates")
         self.ids.append(ids)
         features = []
         for name in ["B1", "B2", "KNN", "ALS", "TT"]:
@@ -83,8 +86,10 @@ class Collector:
 
     def save(self, q, cat, categories):
         if self.archive is not None:
-            assert np.array_equal(q["visitorid"], self.archive["visitor"])
-            assert np.array_equal(q["anchor"], self.archive["anchor"])
+            if not (np.array_equal(q["visitorid"], self.archive["visitor"])):
+                raise ValueError("Visitor order changed")
+            if not (np.array_equal(q["anchor"], self.archive["anchor"])):
+                raise ValueError("Anchor order changed")
         ids = np.asarray(self.ids, np.int32)
         h = histories(load("ticks"), q)
         current = q["itemid"].to_numpy()
@@ -107,14 +112,16 @@ class Collector:
         X = np.stack(
             list(features.values()), axis=-1, dtype=np.float32, casting="unsafe"
         )
-        assert np.isfinite(X).all()
+        if not (np.isfinite(X).all()):
+            raise ValueError("Non-finite ranker features")
         group = q.select(
             "visitorid", "anchor", "past", pl.col("truth").list.len().alias("ntruth")
         )
         if self.variant:
             if self.variant == "context":
                 X[:, :, 23:] = 0
-            assert group.equals(load(f"groups{self.week}"))
+            if not (group.equals(load(f"groups{self.week}"))):
+                raise ValueError("Group keys changed")
             idx = ids.argsort(axis=1)
             for name, val in [
                 ("x", np.take_along_axis(X, idx[:, :, None], axis=1)),

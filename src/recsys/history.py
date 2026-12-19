@@ -1,6 +1,7 @@
 """Chronological development interactions and supervised tower examples."""
 
 import numpy as np
+
 from recsys.slices import CUT, ROOT
 
 
@@ -9,7 +10,8 @@ def export():
 
     db = session.Session("data/chdb")
     db.query("SET max_threads=4")
-    assert int(str(db.query("SELECT max(ts) FROM rr.events", "TSV"))) < CUT
+    if not (int(str(db.query("SELECT max(ts) FROM rr.events", "TSV"))) < CUT):
+        raise ValueError("Development events overlap the holdout")
     for name, q in [
         (
             "ticks",
@@ -37,9 +39,11 @@ def histories(ticks, queries, k=12):
     visitors = queries["visitorid"].to_numpy().astype("int64")
     stride = 1 << 35
     origin = t.min()
-    assert t.max() - origin < stride and v.max() < (1 << 28)
+    if not (t.max() - origin < stride and v.max() < 1 << 28):
+        raise ValueError("Visitor or timestamp outside history key range")
     keys = v * stride + (t - origin)
-    assert (np.diff(keys) >= 0).all()
+    if not ((np.diff(keys) >= 0).all()):
+        raise ValueError("Unsorted visitor history")
     at = np.searchsorted(
         keys, visitors * stride + (queries["anchor"].to_numpy() - origin)
     )

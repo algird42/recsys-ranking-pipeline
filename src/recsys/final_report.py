@@ -1,16 +1,20 @@
 """Score a complete replay once, then render from committed aggregates offline."""
 
-from collections import Counter
+import hashlib
 import json
+import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 from statistics import median
 
 import numpy as np
 import polars as pl
-from recsys.final_run import D, LOCK, P, inputs, read, write
+from recsys.evaluation import DISCOUNT, ideal
+
+from recsys import replay_store as store
+from recsys.final_run import LOCK, D, P, inputs
 from recsys.release import digest
-from recsys.evaluation import ideal, DISCOUNT
 
 REPORT = Path("reports/final.json")
 TEXT = REPORT.with_suffix(".md")
@@ -67,27 +71,56 @@ def gates(lo, ratio, latency, violations):
     )
 
 
-def validate():
-    if not (D / "complete.json").exists():
-        raise ValueError("incomplete replay")
-    if inputs() != json.loads(LOCK.read_text())["inputs"]:
-        raise ValueError("lock mismatch")
-    complete = json.loads((D / "complete.json").read_text())
-    for name, value in complete.items():
-        if digest(D / name) != value:
-            raise ValueError(name)
+def published():
+    archive = json.loads(Path("reports/archive_integrity.json").read_text())
+    if digest(LOCK) != archive["lock"] or digest(REPORT) != archive["report"]:
+        raise ValueError("Published lock or report changed")
+    result = json.loads(REPORT.read_text())
+    if result["lock"] != digest(LOCK):
+        raise ValueError("Report belongs to another protocol")
+    return result
+
+
+def verify_archive():
+    """The original run used the source tree at the commit in its published lock."""
+    lock = json.loads(LOCK.read_text())
+    for name, value in lock["inputs"].items():
+        if name.startswith(("src/", "sql/")):
+            blob = subprocess.check_output(["git", "show", f"{lock['commit']}:{name}"])
+            actual = hashlib.sha256(blob).hexdigest()
+        else:
+            actual = digest(Path(name))
+        if actual != value:
+            raise ValueError(f"Original input changed: {name}")
+    archive = json.loads(Path("reports/archive_integrity.json").read_text())
+    names = store.EXPORTS | {"complete.json"}
+    for w in store.WEEKS:
+        names.update(store.outputs(w) | {f"seal{w}.json"})
+    store.verify_files(D, archive["files"], names)
+    store.verify_files(
+        D,
+        json.loads((D / "complete.json").read_text()),
+        {"cart.parquet", "funnel.parquet", *[f"seal{w}.json" for w in store.WEEKS]},
+    )
+
+
+def collect(root=None):
+    if root is None:
+        verify_archive()
+    else:
+        store.stages(root)
+
+    def read(name):
+        return pl.read_parquet(
+            (D if root is None else root / "export") / f"{name}.parquet"
+        )
+
     seals = []
-    for w in range(6, 10):
-        seal = json.loads((D / f"seal{w}.json").read_text())
-        for name, value in seal["files"].items():
-            if digest(D / name) != value:
-                raise ValueError(name)
+    for w in store.WEEKS:
+        folder = D if root is None else root / str(w)
+        seal = json.loads((folder / f"seal{w}.json").read_text())
+        store.verify_files(folder, seal["files"], store.outputs(w))
         seals.append(seal)
-    return seals
-
-
-def collect():
-    seals = validate()
     totals = read("funnel").row(0, named=True)
     cart = read("cart")
     losses = Counter()
@@ -100,11 +133,14 @@ def collect():
     fallback = 0
     offset = 0
     for i, seal in enumerate(seals):
-        df = read(f"pred{i + 6}")
-        block = cart.slice(offset, len(df))
-        assert df.select("visitorid", "anchor").equals(
-            block.select("visitorid", "anchor")
+        df = pl.read_parquet(
+            (D if root is None else root / str(i + 6)) / f"pred{i + 6}.parquet"
         )
+        block = cart.slice(offset, len(df))
+        if not (
+            df.select("visitorid", "anchor").equals(block.select("visitorid", "anchor"))
+        ):
+            raise ValueError("Cart keys do not match prediction order")
         offset += len(df)
         shown = [set(), set()]
         heads = np.zeros(2)
@@ -126,7 +162,8 @@ def collect():
                 s.update(lst)
             for r, ok, src in zip(xr, reach, sources, strict=True):
                 if not ok:
-                    assert not r
+                    if not (not r):
+                        raise ValueError("Unavailable target has a rank")
                     key = "catalog"
                 elif r:
                     key = "hit" if r <= 10 else "rank"
@@ -147,8 +184,10 @@ def collect():
                 head=(heads / (10 * n)).tolist(),
             )
         )
-    assert sum(losses.values()) == read("queries")["truth"].list.len().sum()
-    assert offset == len(cart) == totals["total"] - totals["ambiguous"]
+    if not (sum(losses.values()) == read("queries")["truth"].list.len().sum()):
+        raise ValueError("Target loss counts do not reconcile")
+    if not (offset == len(cart) == totals["total"] - totals["ambiguous"]):
+        raise ValueError("Incomplete request population")
     values = np.asarray(samples)
     visitor, week, past, new, rare, unknown = np.asarray(groups).T
     whole = summary(visitor, values)
@@ -181,7 +220,7 @@ def collect():
     violations = sum(s["violations"] for s in seals)
     checks = gates(whole["ci"]["gain"][0], ratio, latency, violations)
     return dict(
-        lock=digest(LOCK),
+        lock=digest(LOCK) if root is None else root.name,
         seals=seals,
         all=offset,
         **totals,
@@ -335,7 +374,7 @@ def render(a):
 
 def forest(a):
     """Fixed row order, linear axis and two-sided intervals."""
-    from math import floor, ceil
+    from math import ceil, floor
 
     rows = [("Все запросы с целью", a["whole"])] + [
         (k, a["segments"][k])
@@ -385,19 +424,53 @@ def forest(a):
     return "\n".join(lines) + "\n"
 
 
+def compare_replay(result, expected):
+    # Parquet and model serialization can differ. Check the logical outputs as well
+    # as validating each run against its own file checksums.
+    for key in (
+        "index",
+        "tower",
+        "candidates",
+        "top10",
+        "start",
+        "end",
+        "catalog",
+        "violations",
+    ):
+        if [s[key] for s in result["seals"]] != [s[key] for s in expected["seals"]]:
+            raise ValueError(f"Weekly replay differs: {key}")
+
+    def stats(record):
+        return {k: v for k, v in record.items() if k not in ("lock", "seals")}
+
+    if stats(result) != stats(expected):
+        raise ValueError("Recomputed statistics differ")
+
+
 def main():
+    expected = published()
     if sys.argv[1:] == ["verify"]:
-        expected = json.loads(REPORT.read_text())
-        if collect() != expected or render(expected) != TEXT.read_text():
-            raise ValueError("Recomputed aggregates or report differ")
-        print("Verified all four weeks and aggregate report")
-        return
-    if not REPORT.exists():
-        write(REPORT, collect())
-    a = json.loads(REPORT.read_text())
-    assert a["lock"] == digest(LOCK)
-    TEXT.write_text(render(a))
-    TEXT.with_suffix(".svg").write_text(forest(a))
+        if (
+            collect() != expected
+            or render(expected) != TEXT.read_text()
+            or forest(expected) != TEXT.with_suffix(".svg").read_text()
+        ):
+            raise ValueError("Recomputed aggregates or published figures differ")
+        print("Verified original archive and aggregate report")
+    elif sys.argv[1:] == ["replay-verify"]:
+        root = store.selected(inputs)
+        with store.exclusive(root):
+            result = collect(root)
+            compare_replay(result, expected)
+        print(f"Verified logical outputs and statistics for {root}")
+    elif not sys.argv[1:]:
+        TEXT.write_text(render(expected))
+        TEXT.with_suffix(".svg").write_text(forest(expected))
+        print(
+            "Rendered published results only. Use make replay-verify to check a new run."
+        )
+    else:
+        raise SystemExit("Expected verify, replay-verify or no arguments")
 
 
 if __name__ == "__main__":

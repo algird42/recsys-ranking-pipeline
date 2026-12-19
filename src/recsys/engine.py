@@ -7,8 +7,8 @@ import faiss
 import lightgbm as lgb
 import numpy as np
 from recsys.evaluation import Baselines
-
 from recsys.online_features import feature_matrix, fuse
+
 from recsys.release import FEATURES, verify
 
 
@@ -105,7 +105,7 @@ class Engine:
         x = d["query.2.weight"] @ x + d["query.2.bias"]
         return x / max(np.linalg.norm(x), 1e-12)
 
-    def recommend(self, a, visitor, events, k):
+    def recommend(self, a, visitor, events, k, *, history_count=None):
         d = self.data
         if not self.pool:
             raise EmptyCatalog
@@ -113,7 +113,9 @@ class Engine:
         prefix = [] if j is None else d["history"][j].tolist()
         h = np.array((events + prefix + [-1] * 12)[:12], dtype=np.int64)
         h[h >= self.size] = -1
-        past = len(events) + (0 if j is None else int(d["past"][j]))
+        past = (len(events) if history_count is None else history_count) + (
+            0 if j is None else int(d["past"][j])
+        )
         seen = np.unique(h[h >= 0])
         b0 = self.base.recommend("B0", a)
         if not b0:

@@ -94,3 +94,7 @@ final-report:
 .PHONY: final-verify
 final-verify:
 	OPENBLAS_NUM_THREADS=1 .venv/bin/python -m recsys.final_report verify
+
+.PHONY: replay-verify
+replay-verify:
+	OPENBLAS_NUM_THREADS=1 .venv/bin/python -m recsys.final_report replay-verify

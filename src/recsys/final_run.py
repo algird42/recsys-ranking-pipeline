@@ -1,27 +1,36 @@
 """One-way, outcome-blind walk forward. Only sealed predictions enter the report."""
 
+import hashlib
+import json
+import subprocess
+import sys
+import tomllib
 from collections import defaultdict
 from pathlib import Path
-import hashlib, json, subprocess, sys, tomllib
+
 import numpy as np
 import polars as pl
-from recsys.slices import CUT, DAY, GAP, ROOT, START
-from recsys.ltr import OUT, fit, eligible, predict, ranking
-from recsys.ltr_features import Collector, dense
-from recsys.history import histories
-from recsys.retrieve import prepare
-from recsys.sources import search
 from recsys.evaluation import Baselines
 from recsys.online_features import feature_matrix, fuse
-from recsys.release import digest, FEATURES
+from recsys.sources import search
 from recsys.windows import utc
+
+from recsys import replay_store as store
+from recsys.history import histories
+from recsys.ltr import OUT, eligible, fit, predict, ranking
+from recsys.ltr_features import Collector, dense
+from recsys.release import FEATURES, digest
+from recsys.replay_store import write
+from recsys.retrieve import prepare
+from recsys.slices import CUT, DAY, GAP, ROOT, START
 
 D = Path("artifacts/final")
 LOCK = Path("reports/final_lock.json")
 CFG = Path("configs/final.toml")
 P = tomllib.loads(CFG.read_text())
 END = CUT + 28 * DAY
-assert utc(CUT) == P["start"] and utc(END) == P["end_exclusive"]
+if utc(CUT) != P["start"] or utc(END) != P["end_exclusive"]:
+    raise ValueError("Final dates differ from protocol")
 
 
 def inputs():
@@ -32,7 +41,7 @@ def inputs():
         Path("reports/audit.json"),
         *Path("sql").glob("*.sql"),
         *Path("data/raw").glob("*.csv"),
-        *[f for f in Path("src/recsys").glob("*.py") if f.name != "final_report.py"],
+        *Path("src/recsys").glob("*.py"),
     ]
     for w in range(2, 6):
         files.extend(
@@ -46,41 +55,30 @@ def inputs():
     return {str(f): digest(f) for f in sorted(files)}
 
 
-def write(path, obj):
-    with path.open("x") as out:
-        json.dump(obj, out, indent=2, sort_keys=True)
-        out.write("\n")
-
-
 def lock():
     if subprocess.check_output(["git", "status", "--porcelain"]).strip():
         raise ValueError("commit code first")
-    write(
-        LOCK,
+    return store.activate(
         dict(
             commit=subprocess.check_output(
                 ["git", "rev-parse", "HEAD"], text=True
             ).strip(),
             inputs=inputs(),
             weeks=[utc(CUT + i * 7 * DAY) for i in range(5)],
-        ),
+        )
     )
 
 
-def read(name):
-    return pl.read_parquet(D / f"{name}.parquet")
-
-
-def export():
+def export(folder):
     from chdb import session
 
-    db = session.Session(str((D / "warehouse").resolve()))
+    db = session.Session(str((folder / "warehouse").resolve()))
 
     def run(q):
         return db.query(q)
 
     def save(name, q):
-        run(q + f" INTO OUTFILE '{(D / name).resolve()}.parquet' FORMAT Parquet")
+        run(q + f" INTO OUTFILE '{(folder / name).resolve()}.parquet' FORMAT Parquet")
 
     for s in [
         "max_threads=4",
@@ -97,27 +95,7 @@ def export():
     'timestamp Int64, visitorid UInt32, event String, itemid UInt32, transactionid String') WHERE timestamp < {END}""")
     run(f"""INSERT INTO rr.properties SELECT * FROM file('{raw}/item_properties_part*.csv', CSVWithNames,
     'timestamp Int64, itemid UInt32, property String, value String') WHERE property IN ('available','categoryid') AND timestamp < {END}""")
-    sql = (
-        Path("sql/sessions.sql")
-        .read_text()
-        .replace(
-            "AS views", "AS views, groupUniqArrayIf(itemid,event='addtocart') AS carts"
-        )
-    )
-    sql = (
-        sql.replace("argMin(views,ts)", "argMinIf(views,ts,notEmpty(views))")
-        .replace("min(ts) AS anchor", "minIf(ts,notEmpty(views)) AS anchor")
-        .replace("argMin(history,ts)", "argMinIf(history,ts,notEmpty(views))")
-    )
-    sql = sql.replace("groupArray((ts,views))", "groupArray((ts,views,carts))").replace(
-        "WHERE notEmpty(views) GROUP BY visitorid,sid",
-        "GROUP BY visitorid,sid HAVING countIf(notEmpty(views))>0",
-    )
-    sql = sql.replace(
-        " AS next_items",
-        """ AS next_items,
-    arrayDistinct(arrayFilter(i -> i!=first_items[1],arrayFlatten(arrayMap(x -> x.3,arrayFilter(x -> x.1>anchor AND x.1<=anchor+1800000,timeline))))) AS cart""",
-    )
+    sql = Path("sql/sessions.sql").read_text()
     run(
         "CREATE TABLE rr.sessions ENGINE=MergeTree ORDER BY (anchor,visitorid,sid) AS "
         + sql
@@ -149,14 +127,14 @@ def export():
     FROM rr.properties GROUP BY d,itemid,property ORDER BY d,itemid,property""",
     )
     db.close()
-    ticks = read("ticks")
+    ticks = pl.read_parquet(folder / "ticks.parquet")
     views = (
         ticks.with_columns(d=pl.col("ts") // DAY)
         .group_by("d", "itemid")
         .len("n")
         .sort("d", "itemid")
     )
-    views.write_parquet(D / "views.parquet")
+    views.write_parquet(folder / "views.parquet")
     for w in range(6, 10):
         day = START // DAY + w * 7
         v = views.filter(pl.col("d") < day)
@@ -165,21 +143,20 @@ def export():
                 pl.col("n").filter(pl.col("d") >= day - t).sum().alias(f"views{t}")
                 for t in (7, 28)
             ]
-        ).sort("itemid").write_parquet(D / f"catalog{w}.parquet")
+        ).sort("itemid").write_parquet(folder / f"catalog{w}.parquet")
 
 
-def train(w, start):
+def train(w, start, root, folder):
     xs = []
     ys = []
     for i in range(w - 4, w):
         if i < 6:
-            assert (
-                json.loads((OUT / f"week{i}.json").read_text())["features"] == FEATURES
-            )
+            if json.loads((OUT / f"week{i}.json").read_text())["features"] != FEATURES:
+                raise ValueError(f"Invalid training schema, week {i}")
             x, y = [np.load(OUT / f"{k}{i}.npy", mmap_mode="r") for k in ("x", "y")]
             t = pl.read_parquet(ROOT / f"groups{i}.parquet")["anchor"].to_numpy()
         else:
-            with np.load(D / f"train{i}.npz") as f:
+            with np.load(root / str(i) / f"train{i}.npz") as f:
                 x, y, t = f["x"], f["y"], f["t"]
         mask = eligible(y, t, start)
         xs.append(x[mask])
@@ -191,7 +168,7 @@ def train(w, start):
         P["rounds"],
         P["seed"],
     )
-    model.save_model(str(D / f"ranker{w}.txt"))
+    model.save_model(str(folder / f"ranker{w}.txt"))
     return model
 
 
@@ -200,10 +177,13 @@ def update(h, *arrays):
         h.update(memoryview(np.ascontiguousarray(a)))
 
 
-def week(w):
+def week(w, root, folder):
+    def read(name):
+        return pl.read_parquet(root / "export" / f"{name}.parquet")
+
     start = START + 7 * w * DAY
     print("Fitting week", w, flush=True)
-    model = train(w, start)
+    model = train(w, start, root, folder)
     capture = []
     q, cat, cats, knn, als, u, tt, z, _ = prepare(
         w, P["seed"], capture, reader=read, all_sessions=True
@@ -319,10 +299,12 @@ def week(w):
                 p1,
                 *pop,
             )
-            assert list(f) == FEATURES
+            if list(f) != FEATURES:
+                raise ValueError("Feature mismatch")
             x = np.stack(list(f.values()), axis=-1, dtype=np.float32, casting="unsafe")
             score = predict(model, "X", x.reshape(-1, len(f))).reshape(items.shape)
-            assert np.isfinite(score).all()
+            if not np.isfinite(score).all():
+                raise ValueError("Non-finite score")
             order = ranking(score, items)
             update(candidates, items)
             for j, (
@@ -367,16 +349,17 @@ def week(w):
                         sources,
                     )
                 )
-    assert len(rows) == len(q)
-    np.savez(D / f"train{w}.npz", x=np.stack(xs), y=np.stack(ys), t=ts)
+    if len(rows) != len(q):
+        raise ValueError("Incomplete predictions")
+    np.savez(folder / f"train{w}.npz", x=np.stack(xs), y=np.stack(ys), t=ts)
     pl.DataFrame(
         rows,
         schema="visitorid anchor past new rare unknown fallback b x bh xh br xr reachable sources".split(),
         orient="row",
         infer_schema_length=None,
-    ).write_parquet(D / f"pred{w}.parquet")
+    ).write_parquet(folder / f"pred{w}.parquet")
     write(
-        D / f"seal{w}.json",
+        folder / f"seal{w}.json",
         dict(
             start=utc(start),
             end=utc(start + 7 * DAY),
@@ -387,33 +370,37 @@ def week(w):
             candidates=candidates.hexdigest(),
             top10=top.hexdigest(),
             files={
-                f: digest(D / f)
+                f: digest(folder / f)
                 for f in [f"ranker{w}.txt", f"train{w}.npz", f"pred{w}.parquet"]
             },
         ),
     )
 
 
+def replay():
+    root = store.selected(inputs)
+
+    def build(step, folder):
+        if step == "export":
+            export(folder)
+        else:
+            week(int(step), root, folder)
+        store.validate_lock(root, inputs)
+
+    with store.exclusive(root):
+        store.stages(root, build)
+    print(
+        f"Verified {root}. Run make replay-verify to compare against published results."
+    )
+
+
 def main():
-    arg = sys.argv[1]
-    if arg == "lock":
-        return lock()
-    if arg == "export":
-        return export()
-    if arg.isdigit() and 6 <= int(arg) <= 9:
-        return week(int(arg))
-    assert arg == "replay" and json.loads(LOCK.read_text())["inputs"] == inputs()
-    D.mkdir(parents=True, exist_ok=True)
-    for task in ["export", "6", "7", "8", "9"]:
-        if task == "export" and (D / "catalog9.parquet").exists():
-            continue
-        if task != "export" and (D / f"seal{task}.json").exists():
-            continue
-        subprocess.run(
-            [sys.executable, "-u", "-m", "recsys.final_run", task], check=True
-        )
-    files = ["cart.parquet", "funnel.parquet", *[f"seal{w}.json" for w in range(6, 10)]]
-    write(D / "complete.json", {f: digest(D / f) for f in files})
+    if sys.argv[1:] == ["lock"]:
+        print(lock())
+    elif sys.argv[1:] == ["replay"]:
+        replay()
+    else:
+        raise SystemExit("Use lock or replay. Direct stage execution is disabled.")
 
 
 if __name__ == "__main__":

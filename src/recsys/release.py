@@ -90,16 +90,17 @@ def real():
     import joblib
     import polars as pl
     from recsys.baseline import load
-    from recsys.ltr import DAY, OUT, START
-    from recsys.retrieve import prepare
-
-    from recsys.ltr_features import dense
     from recsys.sources import bm25, interactions, nearest
+
+    from recsys.ltr import DAY, OUT, START
+    from recsys.ltr_features import dense
+    from recsys.retrieve import prepare
 
     capture = []
     q, cat, cats, _, als, _, tt, _, _ = prepare(5, 42, capture)
     day = START // DAY + 35
-    assert json.loads((OUT / "week5.json").read_text())["features"] == FEATURES
+    if json.loads((OUT / "week5.json").read_text())["features"] != FEATURES:
+        raise ValueError("Unexpected release feature schema")
     ticks = load("ticks")
     flags = dict(cat.select("itemid", "available").iter_rows())
     pool = np.array(sorted(i for i, v in flags.items() if v != "0"), np.int32)
@@ -158,14 +159,19 @@ def real():
     examples = []
     for r, (v, t, i, past, truth) in enumerate(batch.iter_rows()):
         events = [dict(timestamp=ts, itemid=b) for ts, b in prefix[v] if ts < t]
-        if len(events) > 100:
-            continue
         examples.append(
             dict(
                 row=r,
                 past=past,
                 truth=truth,
-                request=dict(visitorid=v, itemid=i, timestamp=t, history=events, k=10),
+                request=dict(
+                    visitorid=v,
+                    itemid=i,
+                    timestamp=t,
+                    history=events[-12:],
+                    history_count=len(events),
+                    k=10,
+                ),
             )
         )
     (dest.parent.parent / "requests.json").write_text(json.dumps(examples))

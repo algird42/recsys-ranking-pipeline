@@ -3,9 +3,9 @@ import shutil
 
 import pytest
 from fastapi.testclient import TestClient
+from recsys.demo import build
 
 from recsys.api import create
-from recsys.demo import build
 from recsys.engine import Engine
 from recsys.release import identifier, verify
 
@@ -93,3 +93,53 @@ def test_invalid_release(folder, tmp_path):
     (other / "manifest.json").write_text(json.dumps(meta))
     with pytest.raises(ValueError):
         Engine(other)
+
+
+@pytest.mark.parametrize("n", [100, 101, 239, 1001])
+@pytest.mark.parametrize("visitor", [7, None])
+def test_full_and_compact_history_match_batch(service, monkeypatch, n, visitor):
+    import numpy as np
+
+    from recsys.release import FEATURES
+
+    client, engine = service
+    matrices = []
+    original = engine.model.predict
+
+    def capture(x, **kw):
+        matrices.append(x.copy())
+        return original(x, **kw)
+
+    monkeypatch.setattr(engine.model, "predict", capture)
+    # Pairs at equal times are ordered by item descending, as in the batch prefix.
+    events = [dict(timestamp=i // 2, itemid=2 + i % 2) for i in range(n)]
+    expected = engine.recommend(1, visitor, [e["itemid"] for e in reversed(events)], 10)
+    payload = dict(itemid=1, visitorid=visitor, timestamp=n, history=events)
+    response = rec(client, payload)
+    if n <= 1000:
+        assert response.json() == expected
+    else:
+        assert response.status_code == 422
+    compact = {
+        **payload,
+        "history": list(reversed(events[-12:])) + [events[-1]],
+        "history_count": n,
+    }
+    assert rec(client, compact).json() == expected
+    assert len(matrices) >= 2
+    for m in matrices:
+        np.testing.assert_array_equal(m, matrices[0])
+        np.testing.assert_allclose(
+            m[:, FEATURES.index("past")], np.log1p(n + (2 if visitor else 0))
+        )
+
+
+@pytest.mark.parametrize("count", [-1, 0, 2, True, 2**31])
+def test_inconsistent_history_count(service, count):
+    event = dict(timestamp=1, itemid=2)
+    assert (
+        rec(
+            service[0], {**Q, "history": [event, event], "history_count": count}
+        ).status_code
+        == 422
+    )

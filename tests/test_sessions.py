@@ -3,7 +3,6 @@ from pathlib import Path
 
 import pytest
 from chdb import session
-
 from recsys.windows import DAY, GAP, boundaries
 
 
@@ -63,3 +62,25 @@ def test_other_events(db):
     assert query(db, [(1, 1, "addtocart"), (2, 2, "view"), (5, 3, "transaction")]) == [
         (2, 0, 1, [])
     ]
+
+
+def test_cart_window_and_first_view_are_shared_by_audit_and_replay(db):
+    events = [
+        (0, 8, "addtocart"),
+        (1, 1, "view"),
+        (1, 2, "addtocart"),
+        (2, 1, "addtocart"),
+        (2, 3, "addtocart"),
+        (3, 3, "addtocart"),
+        (3, 4, "view"),
+        (3, 5, "view"),
+        (GAP + 1, 6, "addtocart"),
+        (GAP + 2, 7, "addtocart"),
+        (2 * GAP + 2, 8, "addtocart"),
+    ]
+    assert query(db, events) == [(1, 0, 1, [4, 5])]
+    sql = Path("sql/sessions.sql").read_text()
+    row = json.loads(str(db.query(sql, "JSONEachRow")))
+    assert sorted(row["cart"]) == [3, 6]
+    assert query(db, [(1, 1, "view"), (GAP + 1, 2, "addtocart")]) == [(1, 0, 1, [])]
+    assert json.loads(str(db.query(sql, "JSONEachRow")))["cart"] == []

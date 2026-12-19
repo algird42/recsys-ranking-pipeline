@@ -9,6 +9,7 @@ import time
 
 import numpy as np
 import polars as pl
+
 from recsys.slices import DAY, GAP, ROOT, START
 
 OUT = ROOT / "rank"
@@ -39,14 +40,18 @@ def build(w):
     idx = ids.argsort(axis=1)
     ids = np.take_along_axis(ids, idx, axis=1)
     y = np.take_along_axis(file["y"], idx, axis=1)
-    assert np.all(np.diff(ids, axis=1) > 0)
+    if not (np.all(np.diff(ids, axis=1) > 0)):
+        raise ValueError("Candidates must be strictly increasing by ID")
     x = np.take_along_axis(file["x"], idx[:, :, None], axis=1)
     if w >= 0:
         ref = pl.read_parquet(ROOT / f"hybrid{w}.parquet")
-        assert np.array_equal(
-            np.take_along_axis(ids, x[:, :, 0].argsort(1), axis=1),
-            np.array(ref["hybrid"].to_list()),
-        )
+        if not (
+            np.array_equal(
+                np.take_along_axis(ids, x[:, :, 0].argsort(1), axis=1),
+                np.array(ref["hybrid"].to_list()),
+            )
+        ):
+            raise ValueError("Hybrid order differs from archive")
     digest = hashlib.sha256()
     for a in [group["visitorid"], group["anchor"], ids, y]:
         digest.update(np.asarray(a).tobytes())
@@ -199,7 +204,8 @@ def run(f, key):
                 for b in np.array_split(x, 20)
             ]
         )
-        assert np.isfinite(scores).all()
+        if not (np.isfinite(scores).all()):
+            raise ValueError("Non-finite predictions")
         np.save(OUT / f"{key}{week}.npy", scores)
     sample = np.random.default_rng(42).integers(len(x), size=320)
     timings = []

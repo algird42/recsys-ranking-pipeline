@@ -10,9 +10,10 @@ import numpy as np
 import polars as pl
 from recsys.baseline import load
 from recsys.evaluation import Baselines, metrics
+from recsys.sources import bm25, fit_als, fold_in, fuse, interactions, nearest, search
+
 from recsys.history import histories
 from recsys.slices import DAY, GAP, ROOT, START
-from recsys.sources import bm25, fit_als, fold_in, fuse, interactions, nearest, search
 
 SIZE = 500000
 MODELS = ["B1", "B2", "KNN", "ALS", "TT", "H", "H12", "H-noTT", "H-noALS", "H-noKNN"]
@@ -28,7 +29,10 @@ def prepare(
         & (pl.lit(all_sessions) | (pl.col("truth").list.len() > 0))
     )
     h = histories(ticks, q)
-    assert np.array_equal((h >= 0).sum(1), np.minimum(q["past"].to_numpy(), h.shape[1]))
+    if not (
+        np.array_equal((h >= 0).sum(1), np.minimum(q["past"].to_numpy(), h.shape[1]))
+    ):
+        raise ValueError("History length mismatch")
     current = q["itemid"].to_numpy().astype("int64")
     cat = reader(f"catalog{week}")
     categories = dict(
@@ -187,11 +191,12 @@ def evaluate(week, seed=42, collector=None):
             rec = [visitor, t, week + 1, past, bool(al), bool(k)]
             for m in MODELS:
                 ranking = pred[m]
-                assert (
+                if not (
                     len(ranking) == 100
                     and a not in ranking
                     and eligible.issuperset(ranking)
-                )
+                ):
+                    raise ValueError("Invalid retrieval candidates")
                 exposure[m].update(ranking[:10])
                 rec.extend(metrics(ranking, truth))
             union = set().union(*sources.values())
@@ -220,13 +225,13 @@ def evaluate(week, seed=42, collector=None):
             (pl.col("policy") == "daily") & (pl.col("model") == m)
         )
         check = scores.join(ref, on=["visitor", "anchor"], validate="1:1")
-        assert check.height == ref.height == scores.height
+        if not (check.height == ref.height == scores.height):
+            raise ValueError("Baseline join dropped or duplicated queries")
         for metric in ["ndcg", "hr", "recall"]:
-            assert check[metric].equals(check[m + "_" + metric]), (
-                m,
-                metric,
-                (check[metric] != check[m + "_" + metric]).sum(),
-            )
+            if not (check[metric].equals(check[m + "_" + metric])):
+                raise ValueError(
+                    (m, metric, (check[metric] != check[m + "_" + metric]).sum())
+                )
     scores.write_parquet(ROOT / f"retrieval{week}.parquet")
     scores.select("visitor", "anchor").with_columns(
         pl.Series("hybrid", candidates, dtype=pl.List(pl.UInt32))

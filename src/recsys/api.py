@@ -29,7 +29,13 @@ class Event(Strict):
 
 class Query(Event):
     visitorid: int | None = Field(default=None, ge=0, lt=2**31)
-    history: list[Event] = Field(default_factory=list, max_length=100)
+    history: list[Event] = Field(default_factory=list, max_length=1000)
+    history_count: int | None = Field(
+        default=None,
+        ge=0,
+        lt=2**31,
+        description="Total distinct (timestamp,itemid) views today before this request. When truncated, send at least the latest 12 distinct views.",
+    )
     k: int = Field(default=10, ge=1, le=10)
 
 
@@ -121,10 +127,17 @@ def create(engine=None):
                 {(e.timestamp, e.itemid) for e in query.history}, reverse=True
             )
         ]
+        count = len(events) if query.history_count is None else query.history_count
+        if count < len(events) or len(events) < min(12, count):
+            raise HTTPException(
+                422, "history_count requires the latest min(12, count) distinct views"
+            )
         if query.itemid not in engine.cats:
             missing.inc()
         try:
-            result = engine.recommend(query.itemid, query.visitorid, events, query.k)
+            result = engine.recommend(
+                query.itemid, query.visitorid, events[:12], query.k, history_count=count
+            )
         except EmptyCatalog as exc:
             raise HTTPException(503, "no eligible recommendations") from exc
         route.labels(result["mode"], result["reason"] or "none").inc()
