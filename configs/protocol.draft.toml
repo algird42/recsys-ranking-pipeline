@@ -1,0 +1,50 @@
+status = "draft"
+dataset = "retailrocket/ecommerce-dataset"
+timezone = "UTC"
+seed = 42
+
+[query]
+session_gap_minutes = 30
+horizon_minutes = 30
+anchor = "first_view_in_session"
+target = "first_subsequent_view_of_different_item_in_session"
+history_strict_before_anchor = true
+exclude_current_item = true
+
+[split]
+holdout_complete_days = 28
+development_folds = 3
+days_per_fold = 14
+ranker_training_days = 28
+snapshot_period_days = 7
+purge_minutes = 30
+
+[evaluation]
+primary = "ndcg_at_10"
+candidate_limit = 100
+top_k = 10
+bootstrap_unit = "visitorid"
+bootstrap_replicates = 2000
+confidence = 0.95
+min_absolute_gain = 0.002
+min_coverage_ratio = 0.90
+max_p95_ms = 100
+concurrency = 8
+
+[pipeline]
+warehouse = "clickhouse"
+transform = "polars"
+snapshot_format = "parquet"
+threads = 4
+
+[ltr]
+primary = "lightgbm_lambdarank"
+control = "lightgbm_binary"
+alternatives = ["logistic_regression", "lightgbm_rank_xendcg", "catboost_yetirank_ndcg"]
+query_key = "query_id"
+candidate_source = "H"
+train_groups = "at_least_one_positive_and_one_negative"
+evaluation_groups = "all_queries_with_target"
+selection_metric = "ndcg_at_10"
+lambdarank_truncation_level = 13
+catboost_loss = "YetiRank:mode=NDCG;top=10"
