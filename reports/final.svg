@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="452" viewBox="0 0 1000 452" role="img" aria-labelledby="title">
+<title id="title">Прирост NDCG@10 относительно B2 по сегментам с 95% интервалами</title>
+<rect width="1000" height="452" rx="14" fill="#f7fafc"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#18324a" font-size="15">
+<text x="20" y="32" font-weight="bold" font-size="20">Δ NDCG@10 · Full Hybrid + RankXENDCG против B2</text>
+<text x="20" y="59" font-size="14">История просмотров</text><text x="750" y="59" font-size="14">Эффект и 95% ДИ</text>
+<path d="M246.0 76v308" stroke="#d7e2ea"/><text x="246.0" y="405" font-size="12" text-anchor="middle">0.00</text>
+<path d="M311.7 76v308" stroke="#d7e2ea"/><text x="311.7" y="405" font-size="12" text-anchor="middle">0.02</text>
+<path d="M377.4 76v308" stroke="#d7e2ea"/><text x="377.4" y="405" font-size="12" text-anchor="middle">0.04</text>
+<path d="M443.1 76v308" stroke="#d7e2ea"/><text x="443.1" y="405" font-size="12" text-anchor="middle">0.06</text>
+<path d="M508.9 76v308" stroke="#d7e2ea"/><text x="508.9" y="405" font-size="12" text-anchor="middle">0.08</text>
+<path d="M574.6 76v308" stroke="#d7e2ea"/><text x="574.6" y="405" font-size="12" text-anchor="middle">0.10</text>
+<path d="M640.3 76v308" stroke="#d7e2ea"/><text x="640.3" y="405" font-size="12" text-anchor="middle">0.12</text>
+<path d="M706.0 76v308" stroke="#d7e2ea"/><text x="706.0" y="405" font-size="12" text-anchor="middle">0.14</text>
+<path d="M246.0 76v308" stroke="#718397" stroke-width="1.5"/>
+<text x="20" y="97">Все запросы с целью</text><path d="M512.23 92H527.81" stroke="#0a756b" stroke-width="4" stroke-linecap="round"/><circle cx="519.64" cy="92" r="6" fill="#0a756b" stroke="white"/><text x="750" y="97" font-size="13" font-family="monospace">+0.0833 [+0.0810, +0.0858]</text>
+<text x="20" y="136">0</text><path d="M490.28 131H505.49" stroke="#0a756b" stroke-width="4" stroke-linecap="round"/><circle cx="498.15" cy="131" r="6" fill="#0a756b" stroke="white"/><text x="750" y="136" font-size="13" font-family="monospace">+0.0767 [+0.0743, +0.0790]</text>
+<text x="20" y="175">1–5</text><path d="M559.69 170H600.93" stroke="#0a756b" stroke-width="4" stroke-linecap="round"/><circle cx="580.29" cy="170" r="6" fill="#0a756b" stroke="white"/><text x="750" y="175" font-size="13" font-family="monospace">+0.1017 [+0.0955, +0.1080]</text>
+<text x="20" y="214">6–20</text><path d="M600.75 209H680.51" stroke="#0a756b" stroke-width="4" stroke-linecap="round"/><circle cx="640.81" cy="209" r="6" fill="#0a756b" stroke="white"/><text x="750" y="214" font-size="13" font-family="monospace">+0.1202 [+0.1080, +0.1322]</text>
+<text x="20" y="253">21+</text><path d="M442.67 248H541.24" stroke="#0a756b" stroke-width="4" stroke-linecap="round"/><circle cx="486.06" cy="248" r="6" fill="#0a756b" stroke="white"/><text x="750" y="253" font-size="13" font-family="monospace">+0.0731 [+0.0599, +0.0899]</text>
+<text x="20" y="292">Новая карточка</text><path d="M382.98 287H437.11" stroke="#0a756b" stroke-width="4" stroke-linecap="round"/><circle cx="409.52" cy="287" r="6" fill="#0a756b" stroke="white"/><text x="750" y="292" font-size="13" font-family="monospace">+0.0498 [+0.0417, +0.0582]</text>
+<text x="20" y="331">Редкая карточка</text><path d="M571.15 326H598.95" stroke="#0a756b" stroke-width="4" stroke-linecap="round"/><circle cx="584.37" cy="326" r="6" fill="#0a756b" stroke="white"/><text x="750" y="331" font-size="13" font-family="monospace">+0.1030 [+0.0990, +0.1074]</text>
+<text x="20" y="370">Категория неизвестна</text><path d="M349.65 365H390.82" stroke="#0a756b" stroke-width="4" stroke-linecap="round"/><circle cx="369.94" cy="365" r="6" fill="#0a756b" stroke="white"/><text x="750" y="370" font-size="13" font-family="monospace">+0.0377 [+0.0315, +0.0441]</text>
+<path d="M20 268H976" stroke="#c3d2de"/><text x="20" y="435" font-size="13">21 августа — 17 сентября 2015 · Парный bootstrap по посетителям · 2 000 повторов</text></g></svg>

@@ -9,8 +9,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
       - run: uv python install 3.13
-      - run: make setup test demo serving-report
-      - run: git diff --exit-code reports/serving.md
+      - run: make setup test demo serving-report final-report
+      - run: git diff --exit-code reports/serving.md reports/final.md reports/final.svg
   docker:
     runs-on: ubuntu-latest
     steps:
