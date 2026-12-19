@@ -1,0 +1,25 @@
+status = "locked"
+start = "2015-08-21T00:00:00+00:00"
+end_exclusive = "2015-09-18T00:00:00+00:00"
+seed = 42
+baseline = "B2"
+challenger = "Full Hybrid + LightGBM rank_xendcg"
+rounds = 48 # median across the three development folds
+training = "rolling 4 historical weeks, positive and negative required, 30 min purge, weekly refit"
+query = "first single view per continuous all-event session, gap >=30min, purge last 30min of study"
+target = "all different items at first qualifying view tick in (anchor, anchor+30min], same session"
+diagnostic = "any different addtocart in the same window and session"
+catalog = "prior UTC days viewed, exclude last available=0 daily, allow missing, weekly category and popularity"
+policy = "ALS only with pre-week visitor profile, B0 for unseen anchor without category, otherwise RRF60 top100 then X; ties by itemid"
+training_archive = "development weeks 2..5 as archived including fold purges, then prior final weeks in serving order before reranking, skip B0"
+segments = "past 0/1-5/6-20/21+, anchor unseen at week start, known with <=5 views in 28d, no weekly category; descriptive only"
+primary = "mean query NDCG@10 on continuations, IDCG includes unreachable targets"
+bootstrap = "paired visitor clusters with replacement, query-weighted, percentile 2.5/97.5, reset seed per cohort"
+replicates = 2000
+min_gain_exclusive = 0.002
+coverage = "ratio of mean weekly distinct top10 / union daily eligible, continuations only"
+min_coverage_ratio = 0.90
+latency = "median p95 from 3 stage-5 X-8 HTTP runs, ms"
+max_p95_ms = 100
+max_filter_violations = 0
+decision = "all gates required for controlled A/B, otherwise retain B2; no segment switches"

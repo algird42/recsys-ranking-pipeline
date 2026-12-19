@@ -79,3 +79,14 @@ serving-replay:
 	.venv/bin/python -m recsys.replay
 serving-report:
 	.venv/bin/python -m recsys.serving_report
+
+.PHONY: lock replay final-report
+lock replay final-report: export OPENBLAS_NUM_THREADS := 1
+lock replay final-report: export MKL_NUM_THREADS := 1
+lock replay final-report: export OMP_NUM_THREADS := 4
+lock:
+	.venv/bin/python -m recsys.final_run lock
+replay:
+	.venv/bin/python -u -m recsys.final_run replay
+final-report:
+	.venv/bin/python -m recsys.final_report

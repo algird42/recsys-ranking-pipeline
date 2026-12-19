@@ -18,19 +18,21 @@ SIZE = 500000
 MODELS = ["B1", "B2", "KNN", "ALS", "TT", "H", "H12", "H-noTT", "H-noALS", "H-noKNN"]
 
 
-def prepare(week, seed, capture=None, skip_tower=False):
+def prepare(
+    week, seed, capture=None, skip_tower=False, *, reader=load, all_sessions=False
+):
     start = START + week * 7 * DAY
-    ticks = load("ticks")
-    q = load("queries" if week >= 0 else "ltr_history").filter(
+    ticks = reader("ticks")
+    q = reader("queries" if week >= 0 else "ltr_history").filter(
         pl.col("anchor").is_between(start, start + 7 * DAY, closed="left")
-        & (pl.col("truth").list.len() > 0)
+        & (pl.lit(all_sessions) | (pl.col("truth").list.len() > 0))
     )
     h = histories(ticks, q)
     assert np.array_equal((h >= 0).sum(1), np.minimum(q["past"].to_numpy(), h.shape[1]))
     current = q["itemid"].to_numpy().astype("int64")
-    cat = load(f"catalog{week}")
+    cat = reader(f"catalog{week}")
     categories = dict(
-        load("updates")
+        reader("updates")
         .filter((pl.col("property") == "categoryid") & (pl.col("d") < start // DAY))
         .select("itemid", "v")
         .iter_rows()
@@ -64,7 +66,7 @@ def prepare(week, seed, capture=None, skip_tower=False):
     from recsys.towers import train
 
     t = time.perf_counter()
-    examples = load("examples").filter(pl.col("anchor") < start - GAP)
+    examples = reader("examples").filter(pl.col("anchor") < start - GAP)
     prefix = histories(ticks, examples)
     c = np.zeros(SIZE + 1, dtype="int64")
     for item, label in categories.items():
